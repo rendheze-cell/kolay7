@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuponlarım - Trust40</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+
+        .header .user-info {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #45a049;
+        }
+
+        .btn-secondary {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #0b7dda;
+        }
+
+        .filters {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .filters select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .coupons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .coupon-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .coupon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+
+        .coupon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .coupon-id {
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .coupon-date {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .coupon-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-won {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-lost {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .coupon-bets {
+            margin: 15px 0;
+        }
+
+        .bet-row {
+            background: #f8f9fa;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .bet-match {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .bet-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+        }
+
+        .bet-type {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+
+        .bet-odd {
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .coupon-summary {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .summary-row:last-child {
+            margin-bottom: 0;
+            padding-top: 8px;
+            border-top: 2px solid #ddd;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .summary-label {
+            color: #666;
+        }
+
+        .summary-value {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 60px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .empty-state h2 {
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .coupons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filters select,
+            .filters .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>📄 Kuponlarım</h1>
+                <div class="user-info">Kullanıcı: <span id="username"></span></div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-secondary" onclick="window.location.href='main.html'">↩️ Ana Sayfa</button>
+                <button class="btn btn-primary" onclick="loadCoupons()">🔄 Yenile</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <label>Durum:</label>
+            <select id="statusFilter" onchange="filterCoupons()">
+                <option value="all">Tümü</option>
+                <option value="pending">Bekleyen</option>
+                <option value="won">Kazanan</option>
+                <option value="lost">Kaybeden</option>
+            </select>
+
+            <label>Sıralama:</label>
+            <select id="sortOrder" onchange="sortCoupons()">
+                <option value="newest">En Yeni</option>
+                <option value="oldest">En Eski</option>
+                <option value="highest">En Yüksek Oran</option>
+                <option value="lowest">En Düşük Oran</option>
+            </select>
+
+            <div style="margin-left: auto; color: #666; font-weight: bold;">
+                Toplam <span id="couponCount">0</span> kupon
+            </div>
+        </div>
+
+        <div class="coupons-grid" id="couponsGrid">
+            <!-- Kuponlar buraya yüklenecek -->
+        </div>
+    </div>
+
+    <script>
+        let allCoupons = [];
+        let filteredCoupons = [];
+
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', function() {
+            // Kullanıcı kontrolü
+            const userLoggedIn = localStorage.getItem('user_logged_in');
+            if (userLoggedIn !== 'true') {
+                alert('Önce giriş yapmalısınız!');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Kullanıcı adını göster
+            const username = localStorage.getItem('username');
+            document.getElementById('username').textContent = username || 'Misafir';
+
+            loadCoupons();
+        });
+
+        function loadCoupons() {
+            const storedCoupons = localStorage.getItem('coupons');
+            console.log('📦 localStorage coupons:', storedCoupons);
+            
+            allCoupons = JSON.parse(storedCoupons || '[]');
+            console.log('✅ Yüklenen kupon sayısı:', allCoupons.length);
+            console.log('📋 Kuponlar:', allCoupons);
+            
+            filteredCoupons = [...allCoupons];
+            filterCoupons();
+        }
+
+        function filterCoupons() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            filteredCoupons = allCoupons.filter(coupon => {
+                if (statusFilter === 'all') return true;
+                return coupon.status === statusFilter;
+            });
+
+            sortCoupons();
+        }
+
+        function sortCoupons() {
+            const sortOrder = document.getElementById('sortOrder').value;
+
+            switch(sortOrder) {
+                case 'newest':
+                    filteredCoupons.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    break;
+                case 'oldest':
+                    filteredCoupons.sort((a, b) => new Date(a.date) - new Date(b.date));
+                    break;
+                case 'highest':
+                    filteredCoupons.sort((a, b) => b.totalOdds - a.totalOdds);
+                    break;
+                case 'lowest':
+                    filteredCoupons.sort((a, b) => a.totalOdds - b.totalOdds);
+                    break;
+            }
+
+            renderCoupons();
+        }
+
+        function renderCoupons() {
+            console.log('🎨 renderCoupons çağrıldı');
+            console.log('📊 Render edilecek kupon sayısı:', filteredCoupons.length);
+            
+            const grid = document.getElementById('couponsGrid');
+            const countEl = document.getElementById('couponCount');
+            
+            if (!grid) {
+                console.error('❌ couponsGrid elementi bulunamadı!');
+                return;
+            }
+
+            countEl.textContent = filteredCoupons.length;
+
+            if (filteredCoupons.length === 0) {
+                console.log('ℹ️ Kupon yok, boş durum gösteriliyor');
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h2>😔 Henüz kuponunuz yok</h2>
+                        <p>Bahis yapmaya başlayın ve kuponlarınız burada görünsün!</p>
+                        <button class="btn btn-primary" onclick="window.location.href='main.html'">Bahis Yap</button>
+                    </div>
+                `;
+                return;
+            }
+
+            console.log('✅ Kuponlar render ediliyor...');
+            let html = '';
+            filteredCoupons.forEach(coupon => {
+                const date = new Date(coupon.date);
+                const dateStr = date.toLocaleString('tr-TR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                let statusClass = 'status-pending';
+                let statusText = '⏳ Bekliyor';
+                
+                if (coupon.status === 'won') {
+                    statusClass = 'status-won';
+                    statusText = '✅ Kazandı';
+                } else if (coupon.status === 'lost') {
+                    statusClass = 'status-lost';
+                    statusText = '❌ Kaybetti';
+                }
+
+                html += `
+                    <div class="coupon-card">
+                        <div class="coupon-header">
+                            <div>
+                                <div class="coupon-id">Kupon #${coupon.id}</div>
+                                <div class="coupon-date">${dateStr}</div>
+                            </div>
+                            <div class="coupon-status ${statusClass}">${statusText}</div>
+                        </div>
+
+                        <div class="coupon-bets">
+                            ${coupon.bets.map(bet => `
+                                <div class="bet-row">
+                                    <div class="bet-match">${bet.matchName}</div>
+                                    <div class="bet-info">
+                                        <span class="bet-type">${bet.betType}</span>
+                                        <span class="bet-odd">${bet.odd.toFixed(2)}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="coupon-summary">
+                            <div class="summary-row">
+                                <span class="summary-label">Toplam Oran:</span>
+                                <span class="summary-value">${coupon.totalOdds.toFixed(2)}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Bahis Miktarı:</span>
+                                <span class="summary-value">${coupon.betAmount.toFixed(2)} TL</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Potansiyel Kazanç:</span>
+                                <span class="summary-value">${coupon.potentialWin.toFixed(2)} TL</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+            console.log('✅ Render tamamlandı');
+        }
+    </script>
+</body>
+</html>

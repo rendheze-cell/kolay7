@@ -1,0 +1,942 @@
+/* ============================================
+   KOYU TEMA (TEMA 2) - Modern Tasarım
+   Beyaz yazı + Sarı Accent
+   ============================================ */
+
+/* CSS Değişkenleri - Tema Renkleri */
+:root {
+  --bg-main: #0F0F0F;
+  --bg-panel: #1A1A1A;
+  --bg-panel-hover: #252525;
+  --bg-header: #121212;
+  --text-main: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --text-tertiary: #808080;
+  --border-main: #3A3A3A;
+  --accent-color: #FFD600;
+  --button-bg: #1A1A1A;
+  --button-hover: #FFD600;
+  --button-text: #FFFFFF;
+  --button-hover-text: #0F0F0F;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-main: 0 4px 16px rgba(0, 0, 0, 0.8);
+  --shadow-accent: 0 4px 20px rgba(255, 214, 0, 0.4);
+}
+
+/* ============================================
+   GENEL STİLLER
+   ============================================ */
+
+html, body {
+  background: var(--bg-main) !important;
+  color: var(--text-main) !important;
+}
+
+.main-container, .content, .site-wrapper, .container, .page-content {
+  background: var(--bg-main) !important;
+  color: var(--text-main) !important;
+}
+
+/* ============================================
+   BAŞLIK VE FOOTER
+   ============================================ */
+
+.header, .footer {
+  background: var(--bg-header) !important;
+  color: var(--text-main) !important;
+  box-shadow: var(--shadow-main) !important;
+}
+
+.logo, .logo-link {
+  color: var(--text-main) !important;
+  font-weight: 700;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-main) !important;
+}
+
+/* User Info - Header Sağ Tarafı */
+.user-info {
+  color: var(--text-main) !important;
+}
+
+.user-info span {
+  color: var(--text-main) !important;
+}
+
+/* Balance Box - Bakiye - Sanal TL */
+.balance-label {
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  display: block !important;
+  background: transparent !important;
+}
+
+.balance, #bakiyeSanalTL {
+  color: var(--accent-color) !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  display: block !important;
+  background: transparent !important;
+  padding: 5px 0 !important;
+}
+
+/* Canlı Maç Zaman Kutusu */
+.live-match-time {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  padding: 5px 8px !important;
+  border-radius: 6px !important;
+  display: inline-block !important;
+}
+
+.live-match-minute {
+  color: var(--accent-color) !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+}
+
+.match-detail-minute {
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+}
+
+/* Maç Notu (minute) - inline style override */
+span[style*='color: #999'] {
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+}
+
+/* Maç Skoru */
+span[style*='color: #2196F3'] {
+  color: var(--accent-color) !important;
+  background: transparent !important;
+}
+
+/* Welcome Text */
+.welcome-text {
+  color: var(--text-main) !important;
+}
+
+.current-username {
+  color: var(--accent-color) !important;
+  font-weight: 600 !important;
+}
+
+/* Mobile Info Items */
+.mobile-info-item {
+  color: var(--text-main) !important;
+  background: var(--bg-panel) !important;
+  padding: 10px 15px !important;
+  border-bottom: 1px solid var(--border-main) !important;
+}
+
+.mobile-info-item span {
+  color: var(--accent-color) !important;
+}
+
+.mobile-username {
+  color: var(--accent-color) !important;
+  font-weight: 600 !important;
+}
+
+/* Menu ve Navigasyon */
+.menu-link, .mobile-menu-link, .nav-links a {
+  color: var(--text-main) !important;
+  transition: color 0.2s ease !important;
+}
+
+.menu-link:hover, .mobile-menu-link:hover, .nav-links a:hover {
+  color: var(--accent-color) !important;
+}
+
+.header-right {
+  color: var(--text-main) !important;
+}
+
+.header-right * {
+  color: var(--text-main) !important;
+}
+
+.nav-item {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-main) !important;
+  transition: all 0.3s ease !important;
+}
+
+.nav-item:hover {
+  background: var(--bg-panel-hover) !important;
+  box-shadow: var(--shadow-light) !important;
+}
+
+.nav-item.active {
+  background: var(--accent-color) !important;
+  color: var(--button-hover-text) !important;
+  box-shadow: var(--shadow-main) !important;
+}
+
+/* ============================================
+   SEKMELERİ (SPORT TABS)
+   ============================================ */
+
+.sport-tab {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-main) !important;
+  transition: all 0.3s ease !important;
+  box-shadow: var(--shadow-light) !important;
+  padding: 10px 20px !important;
+  margin: 5px !important;
+  border-radius: 8px !important;
+}
+
+.sport-tab:hover {
+  background: var(--bg-panel-hover) !important;
+  box-shadow: var(--shadow-main) !important;
+}
+
+.sport-tab.active {
+  background: var(--accent-color) !important;
+  color: var(--button-hover-text) !important;
+  box-shadow: var(--shadow-main) !important;
+  font-weight: 600;
+}
+
+/* ============================================
+   BUTONLAR
+   ============================================ */
+
+button, .btn, .bonus-button, .mesaj-button {
+  background: var(--button-bg) !important;
+  color: var(--button-text) !important;
+  border: 1.5px solid var(--border-main) !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow-light) !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+}
+
+button:hover, .btn:hover, .bonus-button:hover, .mesaj-button:hover {
+  background: var(--button-hover) !important;
+  color: var(--button-hover-text) !important;
+  box-shadow: var(--shadow-accent) !important;
+  transform: translateY(-2px) !important;
+}
+
+button:active, .btn:active, .bonus-button:active, .mesaj-button:active {
+  transform: translateY(0) !important;
+}
+
+/* ============================================
+   FORM ELEMANLARI
+   ============================================ */
+
+input, textarea, select {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-main) !important;
+  transition: all 0.2s ease !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 8px rgba(255, 214, 0, 0.2) !important;
+  outline: none !important;
+  background: var(--bg-panel-hover) !important;
+}
+
+/* ============================================
+   KARTLAR VE PANELLERİ
+   ============================================ */
+
+.card, .panel, .acc-section, .hh2-section, .pwd-section, .inbox-section, .rdg-section, .bck-section {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-main) !important;
+  box-shadow: var(--shadow-light) !important;
+  transition: all 0.2s ease !important;
+  border-radius: 10px !important;
+  padding: 15px !important;
+}
+
+.card:hover, .panel:hover {
+  background: var(--bg-panel-hover) !important;
+  box-shadow: var(--shadow-main) !important;
+}
+
+/* ============================================
+   LİNKLER
+   ============================================ */
+
+a, .link {
+  color: var(--text-main) !important;
+  transition: all 0.2s ease !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent !important;
+}
+
+a:hover, .link:hover {
+  color: var(--accent-color) !important;
+  border-bottom-color: var(--accent-color) !important;
+}
+
+/* ============================================
+   TABLO STİLLERİ
+   ============================================ */
+
+table, tr, td, th {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-main) !important;
+}
+
+thead, th {
+  background: var(--bg-header) !important;
+  color: var(--text-main) !important;
+  font-weight: 700 !important;
+}
+
+tbody tr:hover {
+  background: var(--bg-panel-hover) !important;
+}
+
+/* ============================================
+   MAÇLAR VE BAHİS ELEMANLARI
+   ============================================ */
+
+.live-match-row, .match-detail-score, .match-detail-teams,
+.bet-box, .bet-card, .bet-section,
+.betting-options, .betting-option, .betting-row, .betting-cell,
+.live-search-box, .expand-all-btn, .live-section-title {
+  background: var(--bg-panel) !important;
+  background-color: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-main) !important;
+  box-shadow: var(--shadow-light) !important;
+}
+
+.odds-cell, .extra-odd-cell {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-main) !important;
+  transition: all 0.2s ease !important;
+}
+
+.odds-cell:hover, .extra-odd-cell:hover {
+  background: var(--accent-color) !important;
+  color: var(--button-hover-text) !important;
+  box-shadow: var(--shadow-accent) !important;
+  cursor: pointer !important;
+  transform: scale(1.05) !important;
+}
+
+/* ============================================
+   KATEGORİ BAŞLIKLARI
+   ============================================ */
+
+.category-title, .match-detail-odds-title, .betting-category, 
+.betting-header, .betting-title, .live-matches-header {
+  color: var(--text-main) !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid var(--accent-color) !important;
+  padding-bottom: 10px !important;
+}
+
+/* ============================================
+   KAYDIRMA ÇUBUĞU (SCROLLBAR)
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-panel) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-main) !important;
+  border-radius: 5px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color) !important;
+}
+
+/* ============================================
+   MODAL VE OVERLAY
+   ============================================ */
+
+.modal, .overlay, .popup {
+  background: rgba(15, 15, 15, 0.95) !important;
+  color: var(--text-main) !important;
+}
+
+/* ============================================
+   ANIMASYONLAR
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card, .panel, .sport-tab, .live-match-row {
+  animation: fadeIn 0.3s ease !important;
+}
+
+/* ============================================
+   INLINE STİL OVERRIDELER
+   ============================================ */
+
+/* Tüm beyaz arka planları override et */
+*[style*='background: #fff'],
+*[style*='background:#fff'],
+*[style*='background: #f9f9f9'],
+*[style*='background:#f9f9f9'],
+*[style*='background: white'],
+*[style*='background:white'],
+*[style*='backgroundColor: #fff'],
+*[style*='backgroundColor:#fff'],
+*[style*='backgroundColor: white'],
+*[style*='backgroundColor:white'] {
+  background: var(--bg-panel) !important;
+  background-color: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+}
+
+/* Beyaz yazıları da override et */
+span[style*='color: white'],
+span[style*='color:#fff'],
+span[style*='color: #ffffff'],
+div[style*='color: white'],
+div[style*='color:#fff'],
+p[style*='color: white'],
+p[style*='color:#fff'] {
+  color: var(--text-main) !important;
+}
+
+/* Canlı maçlar bölümü - tüm elementleri koyu yap */
+#liveMatchesSection,
+#liveMatchesList,
+#myMatchesList,
+.live-matches-panel,
+.live-matches-list,
+.live-match-row,
+.live-match-detail,
+.live-match-item,
+.match-item {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-main) !important;
+}
+
+/* Tablo hücreleri de dahil */
+table,
+tbody,
+tr,
+td,
+th,
+table[style*='background: #fff'],
+table[style*='background: #f9f9f9'],
+tbody[style*='background: #fff'],
+tbody[style*='background: #f9f9f9'],
+tr[style*='background: #fff'],
+tr[style*='background: #f9f9f9'],
+td[style*='background: #fff'],
+td[style*='background: #f9f9f9'],
+th[style*='background: #fff'],
+th[style*='background: #f9f9f9'] {
+  background: var(--bg-panel) !important;
+  background-color: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-main) !important;
+}
+
+*[style*='color: #000'],
+*[style*='color:#000'],
+*[style*='color: #333'],
+*[style*='color:#333'],
+*[style*='color: black'],
+*[style*='color:black'] {
+  color: var(--text-main) !important;
+}
+
+*[style*='color: #1976D2'],
+*[style*='color:#1976D2'],
+*[style*='color: #0066cc'],
+*[style*='color:#0066cc'] {
+  color: var(--accent-color) !important;
+}
+
+/* Gri yazıları da beyaza çevirme */
+*[style*='color: #666'],
+*[style*='color:#666'],
+*[style*='color: #999'],
+*[style*='color:#999'],
+*[style*='color: #ccc'],
+*[style*='color:#ccc'] {
+  color: var(--text-secondary) !important;
+}
+
+/* ============================================
+   RIGHT SIDEBAR - MODERN GRADIENT TASARIMI
+   ============================================ */
+
+.right-sidebar {
+  background: var(--bg-main) !important;
+  color: var(--text-main) !important;
+}
+
+/* Coupon Section - Ana Konteyner */
+.coupon-section {
+  background: var(--bg-main) !important;
+}
+
+/* Header - Gradient Başlık */
+.coupon-header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #FFD600 100%) !important;
+  padding: 15px !important;
+  border-radius: 12px 12px 0 0 !important;
+  box-shadow: var(--shadow-main) !important;
+  margin-bottom: 0 !important;
+}
+
+.coupon-header h3 {
+  color: #FFFFFF !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Form Bölümü */
+.coupon-form {
+  background: var(--bg-panel) !important;
+  padding: 15px !important;
+  border-radius: 0 0 12px 12px !important;
+  border: 1px solid var(--border-main) !important;
+  box-shadow: var(--shadow-light) !important;
+}
+
+/* Form Groups ve Label'lar */
+.form-group {
+  margin-bottom: 12px !important;
+}
+
+.form-group label {
+  color: var(--text-main) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  display: block !important;
+  margin-bottom: 6px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.form-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+/* Input ve Select Elementleri */
+.form-group input,
+.form-group select {
+  background: var(--bg-main) !important;
+  color: var(--text-main) !important;
+  border: 2px solid var(--border-main) !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  font-size: 26px !important;
+  transition: all 0.2s ease !important;
+  width: 100% !important;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 12px rgba(255, 214, 0, 0.3) !important;
+  background: var(--bg-panel-hover) !important;
+  outline: none !important;
+}
+
+.form-group input::placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* SMS Info Box */
+.sms-info {
+  background: linear-gradient(135deg, #1a3f0f 0%, #2a5f1f 100%) !important;
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
+  margin-bottom: 12px !important;
+  text-align: center !important;
+  border-left: 4px solid var(--accent-color) !important;
+}
+
+.sms-info .sms-count {
+  color: var(--text-main) !important;
+  font-weight: 600 !important;
+}
+
+.sms-info .badge {
+  background: var(--accent-color) !important;
+  color: #000 !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+}
+
+/* Seçilen Bahisler Bölümü */
+.selected-bets {
+  background: var(--bg-main) !important;
+  border: 1px dashed var(--border-main) !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  margin: 12px 0 !important;
+  min-height: 100px !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
+.bets-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.empty-bets {
+  color: var(--text-tertiary) !important;
+  text-align: center !important;
+  padding: 30px 10px !important;
+  font-style: italic !important;
+}
+
+/* Bahis Özet Bölümü */
+.bet-summary-simple {
+  background: var(--bg-main) !important;
+  border: 2px solid var(--accent-color) !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  margin: 12px 0 !important;
+}
+
+.summary-row-simple {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 8px 0 !important;
+  border-bottom: 1px solid var(--border-main) !important;
+  color: var(--text-main) !important;
+}
+
+.summary-row-simple:last-child {
+  border-bottom: none !important;
+}
+
+.summary-row-simple span {
+  color: var(--text-main) !important;
+}
+
+.summary-row-simple .value {
+  color: var(--accent-color) !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+
+.action-buttons .btn {
+  padding: 12px !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  border: none !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+}
+
+.action-buttons .btn-danger {
+  background: #8B0000 !important;
+  color: var(--text-main) !important;
+}
+
+.action-buttons .btn-danger:hover {
+  background: #A00000 !important;
+  box-shadow: 0 4px 16px rgba(160, 0, 0, 0.4) !important;
+}
+
+.action-buttons .btn-success {
+  background: linear-gradient(135deg, #1a6f2f 0%, var(--accent-color) 100%) !important;
+  color: #000 !important;
+}
+
+.action-buttons .btn-success:hover {
+  box-shadow: var(--shadow-accent) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ============================================
+   BAHIS SEÇENEKLERİ BÖLÜMÜ (ORTADAKİ ALAN)
+   ============================================ */
+
+.detailed-odds-section,
+.live-match-detail-content {
+  background: var(--bg-main) !important;
+}
+
+/* Kategori Başlıkları */
+.betting-category {
+  background: linear-gradient(135deg, #1e3a8a 0%, #FFD600 100%) !important;
+  color: #FFFFFF !important;
+  padding: 12px 15px !important;
+  border-radius: 8px 8px 0 0 !important;
+  margin-top: 15px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Bahis Seçenekleri - Konteyner */
+.betting-options {
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-main) !important;
+  border-radius: 0 0 8px 8px !important;
+  padding: 12px !important;
+  margin-bottom: 12px !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
+  gap: 10px !important;
+}
+
+/* Bahis Seçeneği Butonları */
+.betting-option,
+.odds-cell,
+.extra-odd-cell {
+  background: var(--bg-main) !important;
+  color: var(--text-main) !important;
+  border: 2px solid var(--border-main) !important;
+  border-radius: 8px !important;
+  padding: 12px 10px !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  font-weight: 600 !important;
+}
+
+.betting-option:hover,
+.odds-cell:hover,
+.extra-odd-cell:hover {
+  background: var(--accent-color) !important;
+  color: #000 !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: var(--shadow-accent) !important;
+  transform: translateY(-3px) !important;
+}
+
+.betting-option.active,
+.odds-cell.active,
+.extra-odd-cell.active {
+  background: var(--accent-color) !important;
+  color: #000 !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: var(--shadow-main) !important;
+}
+
+/* Bahis Detayları */
+.betting-row {
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-main) !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 8px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.betting-cell {
+  color: var(--text-main) !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* ============================================
+   RESPONSIVE DESİGN
+   ============================================ */
+
+@media (max-width: 768px) {
+  button, .btn, .bonus-button, .mesaj-button {
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+  }
+
+  .sport-tab {
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+  }
+
+  input, textarea, select {
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .betting-options {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)) !important;
+  }
+}
+
+/* ============================================
+   BODY DARK MODE CLASS - ÇOK GÜÇLÜ OVERRIDELER
+   ============================================ */
+
+body.dark-mode {
+  background: var(--bg-main) !important;
+  color: var(--text-main) !important;
+}
+
+body.dark-mode * {
+  color: var(--text-main) !important;
+}
+
+/* Bakiye Kutusu - Spesifik Override */
+body.dark-mode .balance,
+body.dark-mode #bakiyeSanalTL {
+  color: var(--accent-color) !important;
+  background: var(--bg-main) !important;
+  background-color: var(--bg-main) !important;
+  border: none !important;
+  border-color: transparent !important;
+}
+
+body.dark-mode .balance-label {
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Canlı Maç Zaman Kutusu */
+body.dark-mode .live-match-time {
+  background: var(--bg-panel) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-main) !important;
+  border-color: var(--border-main) !important;
+}
+
+body.dark-mode .live-match-minute {
+  color: var(--accent-color) !important;
+  background: transparent !important;
+}
+
+/* Maç Minutu Yazıları */
+body.dark-mode span[style*='color: #999'] {
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+}
+
+/* Maç Skoru */
+body.dark-mode span[style*='color: #2196F3'] {
+  color: var(--accent-color) !important;
+  background: transparent !important;
+}
+
+body.dark-mode .balance-label {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .user-info {
+  color: var(--text-main) !important;
+}
+
+body.dark-mode .user-info span {
+  color: var(--text-main) !important;
+}
+
+body.dark-mode .welcome-text {
+  color: var(--text-main) !important;
+}
+
+body.dark-mode .current-username {
+  color: var(--accent-color) !important;
+}
+
+body.dark-mode .mobile-info-item {
+  color: var(--text-main) !important;
+  background: var(--bg-panel) !important;
+}
+
+body.dark-mode .mobile-username {
+  color: var(--accent-color) !important;
+}
+
+body.dark-mode div,
+body.dark-mode table,
+body.dark-mode tbody,
+body.dark-mode tr,
+body.dark-mode td,
+body.dark-mode th,
+body.dark-mode section,
+body.dark-mode article,
+body.dark-mode main,
+body.dark-mode aside {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-main) !important;
+}
+
+body.dark-mode span[style*='white'],
+body.dark-mode span[style*='#fff'],
+body.dark-mode span[style*='#f9f9f9'] {
+  background: var(--bg-panel) !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: var(--bg-panel) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-main) !important;
+}
+
+body.dark-mode button,
+body.dark-mode .btn {
+  background: var(--button-bg) !important;
+  color: var(--button-text) !important;
+  border-color: var(--border-main) !important;
+}
+
+body.dark-mode button:hover,
+body.dark-mode .btn:hover {
+  background: var(--button-hover) !important;
+  color: var(--button-hover-text) !important;
+}

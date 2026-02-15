@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kolay724</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 11px;
+            background: #f5f5f5;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            height: 80px;
+            border-bottom: 1px solid #ddd;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            padding: 0 15px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-btn {
+            background: #4caf50;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 3px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .tam724-btn {
+            background: #2196f3;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 3px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .user-info {
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            background: #666;
+            height: 35px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 11px;
+            border-right: 1px solid #555;
+            transition: background 0.2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #555;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 115px);
+        }
+
+        /* Left Sidebar */
+        .left-sidebar {
+            width: 200px;
+            background: #2c2c2c;
+            color: white;
+        }
+
+        .sidebar-section {
+            border-bottom: 1px solid #444;
+        }
+
+        .section-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .section-content {
+            padding: 0;
+        }
+
+        .sidebar-item {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            padding: 6px 15px;
+            font-size: 10px;
+            border-bottom: 1px solid #444;
+            transition: background 0.2s;
+        }
+
+        .sidebar-item:hover {
+            background: #444;
+            color: white;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            background: white;
+            padding: 10px;
+        }
+
+        .content-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .search-box {
+            padding: 4px 8px;
+            border: 1px solid #ccc;
+            font-size: 11px;
+            width: 200px;
+        }
+
+        .filter-select {
+            padding: 4px;
+            border: 1px solid #ccc;
+            font-size: 11px;
+            background: white;
+        }
+
+        .search-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        /* Football Icon */
+        .sport-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAAdgAAAHYBTnsmCAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAFYSURBVDiNpZM9SwNBEIafgwQLwcJCG61sLSy0sLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsLGwsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr') no-repeat center;
+            background-size: contain;
+        }
+
+        /* Matches Table */
+        .matches-section {
+            background: white;
+        }
+
+        .section-title {
+            background: #d32f2f;
+            color: white;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .match-count {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+        }
+
+        .matches-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+        .matches-table th {
+            background: #f0f0f0;
+            padding: 5px;
+            border: 1px solid #ddd;
+            font-size: 9px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .matches-table td {
+            padding: 4px 6px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        .matches-table tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        .team-cell {
+            text-align: left !important;
+            padding-left: 8px;
+        }
+
+        .date-cell {
+            font-size: 9px;
+            color: #666;
+        }
+
+        .odds-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 2px 6px;
+            font-size: 9px;
+            cursor: pointer;
+            min-width: 25px;
+        }
+
+        .odds-btn.blue {
+            background: #2196f3;
+        }
+
+        .odds-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Right Sidebar */
+        .right-sidebar {
+            width: 250px;
+            background: white;
+            padding: 10px;
+        }
+
+        .kolay-sistem {
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .sistem-header {
+            background: #666;
+            color: white;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sistem-content {
+            padding: 10px;
+        }
+
+        .kupon-field {
+            margin-bottom: 8px;
+        }
+
+        .kupon-field label {
+            display: block;
+            font-size: 10px;
+            margin-bottom: 2px;
+        }
+
+        .kupon-field input {
+            width: 100%;
+            padding: 4px;
+            border: 1px solid #ccc;
+            font-size: 10px;
+        }
+
+        .kupon-buttons {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .kupon-temizle {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-size: 10px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .oynayın-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-size: 10px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .user-ads {
+            background: #f0f0f0;
+            padding: 10px;
+            margin-top: 10px;
+            text-align: center;
+            font-size: 10px;
+            border-radius: 3px;
+        }
+
+        /* League Headers */
+        .league-header {
+            background: #666;
+            color: white;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: bold;
+            border-bottom: 1px solid #555;
+        }
+
+        .ms-cell {
+            font-size: 9px;
+            color: #666;
+        }
+
+        .match-row:hover {
+            background: #f0f8ff !important;
+        }
+
+        .time-cell {
+            font-size: 9px;
+            width: 60px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">kolay724</div>
+            <div class="header-right">
+                <button class="mobile-btn">Mobil Sürüm</button>
+                <button class="tam724-btn">Tam724</button>
+                <div class="user-info">
+                    <span>Hoşgeldin/Bakiyeniz: Lion72</span>
+                    <span>KUPONLARIM</span>
+                    <span>HESABIM</span>
+                    <span>ÇIKIŞ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <a href="#" class="nav-item">CANLI BAHIS</a>
+        <a href="#" class="nav-item active">FUTBOL</a>
+        <a href="#" class="nav-item">BASKETBOL</a>
+        <a href="#" class="nav-item">VOLEYBOL</a>
+        <a href="#" class="nav-item">TENIS</a>
+    </nav>
+
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <div class="sidebar-section">
+                <div class="section-header">Kupon Yönetimi</div>
+                <div class="section-content">
+                    <a href="#" class="sidebar-item">Bay Çok Katlamalı</a>
+                    <a href="#" class="sidebar-item">Kuponlar Mod 1</a>
+                    <a href="#" class="sidebar-item">Kuponlar Mod 2</a>
+                    <a href="#" class="sidebar-item">Kazanan Kuponlar</a>
+                    <a href="#" class="sidebar-item">Devam Eden Kuponlar</a>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-header">Hesabım</div>
+                <div class="section-content">
+                    <a href="#" class="sidebar-item">Hesap Hareketleri 1</a>
+                    <a href="#" class="sidebar-item">Hesap Hareketleri 2</a>
+                    <a href="#" class="sidebar-item">Rapor Detay</a>
+                    <a href="#" class="sidebar-item">Rapor Detay Günlük</a>
+                    <a href="#" class="sidebar-item">Site Değişikir</a>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-header">Mesaj & Duyuru</div>
+                <div class="section-content">
+                    <a href="#" class="sidebar-item">Gelen Kutusu</a>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-header">Videolar</div>
+                <div class="section-content"></div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-header">Extra</div>
+                <div class="section-content"></div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <div class="content-header">
+                <span>Arama:</span>
+                <input type="text" class="search-box" placeholder="">
+                <span>Tarih - Tüm Liste</span>
+                <select class="filter-select">
+                    <option>Tarih - Tüm Liste</option>
+                </select>
+                <span>Saat - Hepsi</span>
+                <select class="filter-select">
+                    <option>Saat - Hepsi</option>
+                </select>
+                <button class="search-btn">🔍</button>
+            </div>
+
+            <div class="matches-section">
+                <div class="section-title">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="sport-icon">⚽</span>
+                        <span>Futbol</span>
+                    </div>
+                    <span class="match-count">Toplam Maç Sayısı: 1579</span>
+                </div>
+
+                <div class="league-header">Turkey - Süper Lig</div>
+                <table class="matches-table">
+                    <thead>
+                        <tr>
+                            <th style="width:50px;">Kodu</th>
+                            <th style="width:80px;">Tarih</th>
+                            <th style="width:150px;">Ev Sahibi</th>
+                            <th style="width:150px;">Misafir</th>
+                            <th>1</th>
+                            <th>X</th>
+                            <th>2</th>
+                            <th>Alt</th>
+                            <th>Üst</th>
+                            <th>MS↑</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="match-row">
+                            <td class="date-cell">200</td>
+                            <td class="time-cell">Pzt 17:00</td>
+                            <td class="team-cell">Kayserispor</td>
+                            <td class="team-cell">Kocaelispor</td>
+                            <td><button class="odds-btn">1</button></td>
+                            <td>2.90</td>
+                            <td>3.20</td>
+                            <td>2.60</td>
+                            <td>1.67</td>
+                            <td>2.20</td>
+                            <td class="ms-cell">140+</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td class="date-cell">201</td>
+                            <td class="time-cell">Pzt 20:00</td>
+                            <td class="team-cell">Fenerbahçe</td>
+                            <td class="team-cell">Gençlerbirliği</td>
+                            <td><button class="odds-btn">1</button></td>
+                            <td>1.25</td>
+                            <td>6.30</td>
+                            <td></td>
+                            <td>2.65</td>
+                            <td>1.48</td>
+                            <td class="ms-cell">127+</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td class="date-cell">203</td>
+                            <td class="time-cell">Sal 20:00</td>
+                            <td class="team-cell">Gaziantep</td>
+                            <td class="team-cell">Kasımpaşa</td>
+                            <td><button class="odds-btn">1</button></td>
+                            <td>2.10</td>
+                            <td>3.50</td>
+                            <td>3.60</td>
+                            <td>1.97</td>
+                            <td>1.83</td>
+                            <td class="ms-cell">141+</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td class="date-cell">214</td>
+                            <td class="time-cell">Çar 20:00</td>
+                            <td class="team-cell">Samsunspor</td>
+                            <td class="team-cell">Trabzonspor</td>
+                            <td><button class="odds-btn">1</button></td>
+                            <td>2.55</td>
+                            <td>3.30</td>
+                            <td>2.90</td>
+                            <td>1.80</td>
+                            <td>2.00</td>
+                            <td class="ms-cell">145+</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td class="date-cell">217</td>
+                            <td class="time-cell">Per 14:30</td>
+                            <td class="team-cell">Eyüpspor</td>
+                            <td class="team-cell">Başakşehir</td>
+                            <td><button class="odds-btn">1</button></td>
+                            <td>4.80</td>
+                            <td>4.00</td>
+                            <td>1.71</td>
+                            <td>2.20</td>
+                            <td>1.65</td>
+                            <td class="ms-cell">140+</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td class="date-cell">218</td>
+                            <td class="time-cell">Per 17:00</td>
+                            <td class="team-cell">Konyaspor</td>
+                            <td class="team-cell">Göztepe</td>
+                            <td><button class="odds-btn">1</button></td>
+                            <td>2.75</td>
+                            <td>3.20</td>
+                            <td>2.76</td>
+                            <td>1.70</td>
+                            <td>2.15</td>
+                            <td class="ms-cell">142+</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td class="date-cell">219</td>
+                            <td class="time-cell">Per 17:00</td>
+                            <td class="team-cell">Rizespor</td>
+                            <td class="team-cell">Galatasaray</td>
+                            <td><button class="odds-btn">1</button></td>
+                            <td>5.20</td>
+                            <td>4.30</td>
+                            <td>1.63</td>
+                            <td>2.30</td>
+                            <td>1.60</td>
+                            <td class="ms-cell">141+</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="league-header">Turkey - 1. Lig</div>
+                <table class="matches-table">
+                    <thead>
+                        <tr>
+                            <th style="width:50px;">Kodu</th>
+                            <th style="width:80px;">Tarih</th>
+                            <th style="width:150px;">Ev Sahibi</th>
+                            <th style="width:150px;">Misafir</th>
+                            <th>1</th>
+                            <th>X</th>
+                            <th>2</th>
+                            <th>Alt</th>
+                            <th>Üst</th>
+                            <th>MS↑</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="match-row">
+                            <td class="date-cell">221</td>
+                            <td class="time-cell">Per 19:00</td>
+                            <td class="team-cell">Manisa FK</td>
+                            <td class="team-cell">Bozüspor</td>
+                            <td><button class="odds-btn">1</button></td>
+                            <td>2.80</td>
+                            <td>3.40</td>
+                            <td>2.45</td>
+                            <td>1.95</td>
+                            <td>1.80</td>
+                            <td class="ms-cell">134+</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td class="date-cell">222</td>
+                            <td class="time-cell">Per 20:00</td>
+                            <td class="team-cell">Sakaryaspor</td>
+                            <td class="team-cell">Erzurumspor</td>
+                            <td><button class="odds-btn">1</button></td>
+                            <td>5.00</td>
+                            <td>3.40</td>
+                            <td>1.76</td>
+                            <td>1.75</td>
+                            <td>2.05</td>
+                            <td class="ms-cell">127+</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="league-header" style="background: #2196f3;">Turkey - 2. Lig Red Group</div>
+                <table class="matches-table">
+                    <tbody>
+                        <tr class="match-row">
+                            <td class="date-cell">311</td>
+                            <td class="time-cell">Per 13:00</td>
+                            <td class="team-cell">Kırklarelispor</td>
+                            <td class="team-cell">Aksaray Bld</td>
+                            <td><button class="odds-btn blue">3</button></td>
+                            <td>2.65</td>
+                            <td>3.05</td>
+                            <td>2.50</td>
+                            <td>1.62</td>
+                            <td>2.10</td>
+                            <td class="ms-cell">90+</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td class="date-cell">312</td>
+                            <td class="time-cell">Per 13:00</td>
+                            <td class="team-cell">Musspor</td>
+                            <td class="team-cell">Menemenspor</td>
+                            <td><button class="odds-btn blue">3</button></td>
+                            <td>1.65</td>
+                            <td>3.55</td>
+                            <td>4.45</td>
+                            <td>1.95</td>
+                            <td>1.73</td>
+                            <td class="ms-cell">80+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <div class="kolay-sistem">
+                <div class="sistem-header">
+                    <span>⚙️</span>
+                    <span>Kolay Sistem</span>
+                </div>
+                <div class="sistem-content">
+                    <div class="kupon-field">
+                        <label>Takım Adı</label>
+                        <input type="text" placeholder="Seçim">
+                    </div>
+                    <div class="kupon-field">
+                        <label>Maç Kodu</label>
+                        <input type="text" placeholder="Seçim">
+                    </div>
+                    <div class="kupon-field">
+                        <label>Kupon Novu Yazınız...</label>
+                        <input type="text" placeholder="Önceki kuponlar galtir">
+                    </div>
+                    <div class="kupon-field">
+                        <label>Kalan Sms 📱</label>
+                        <input type="text" placeholder="SMS×××××××">
+                    </div>
+                    <div class="kupon-field">
+                        <label>Kupon Sahibi</label>
+                        <input type="text" placeholder="Müstur">
+                    </div>
+                    
+                    <div style="margin: 10px 0;">
+                        <div style="font-size: 10px; margin-bottom: 5px;">
+                            <span>Toplam Granlar: 1.00</span>
+                        </div>
+                        <div style="font-size: 10px; margin-bottom: 5px;">
+                            <span>Toplam Bahis Miktarı: </span>
+                        </div>
+                        <div style="font-size: 10px; margin-bottom: 5px;">
+                            <span>Potatiyel Kazanç: 0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="kupon-buttons">
+                        <button class="kupon-temizle">🗑️ KUPONU TEMİZLE</button>
+                        <button class="oynayın-btn">✓ OYNAYIN ( 0 )</button>
+                    </div>
+
+                    <div style="margin-top: 10px; padding: 8px; background: #f8f8f8; border-radius: 3px;">
+                        <div style="font-size: 9px; margin-bottom: 8px;">Samsunspor v Trabzonspor</div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 10px;">0</span>
+                            <span style="font-size: 10px;">3.30</span>
+                            <button style="background: none; border: none; font-size: 12px; cursor: pointer;">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-ads">
+                <div style="margin-bottom: 8px; font-weight: bold;">Ricospor v Galatasaray</div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span>0</span>
+                    <span>1.63</span>
+                    <button style="background: none; border: none; cursor: pointer;">✕</button>
+                </div>
+                <button style="background: #d32f2f; color: white; border: none; padding: 4px 8px; font-size: 9px;">Favori</button>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Load matches data
+        if (typeof window.matchesData !== 'undefined') {
+            // Use existing matches data
+            console.log('Matches loaded');
+        }
+
+        // Table interactions
+        document.querySelectorAll('.odds-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                console.log('Bet clicked:', this.textContent);
+            });
+        });
+
+        // Sidebar interactions
+        document.querySelectorAll('.section-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                if (content.style.display === 'none') {
+                    content.style.display = 'block';
+                } else {
+                    content.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

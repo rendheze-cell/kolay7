@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cache Temizleme</title>
+    <script>
+        // Tüm cache'i temizle
+        if ('caches' in window) {
+            caches.keys().then(function(names) {
+                for (let name of names) caches.delete(name);
+            });
+        }
+        
+        // 2 saniye sonra ana sayfaya yönlendir
+        setTimeout(function() {
+            window.location.href = 'main.html?nocache=' + new Date().getTime();
+        }, 2000);
+    </script>
+</head>
+<body style="font-family: Arial; text-align: center; padding: 50px;">
+    <h2>🔄 Cache temizleniyor...</h2>
+    <p>2 saniye içinde ana sayfaya yönlendirileceksiniz.</p>
+    <p><a href="main.html?nocache=<?php echo time(); ?>">Hemen git</a></p>
+</body>
+</html>

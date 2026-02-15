@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust40 - En İyi Bahis Deneyimi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="kolay-styles.css" rel="stylesheet">
+    <script src="matches_data.js"></script>
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-text">Trust40</span>
+                    <span class="logo-subtitle">güvenilir bahis</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <nav class="main-nav">
+                    <a href="#" class="nav-item active" data-section="sports">
+                        <i class="fas fa-futbol"></i>
+                        <span>Spor Bahisleri</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="live">
+                        <i class="fas fa-video"></i>
+                        <span>Canlı Bahis</span>
+                        <span class="live-indicator">LIVE</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="casino">
+                        <i class="fas fa-dice"></i>
+                        <span>Casino</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="virtual">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Sanal Sporlar</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="esports">
+                        <i class="fas fa-trophy"></i>
+                        <span>E-Sporlar</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-panel">
+                    <div class="balance-info">
+                        <span class="balance-label">Bakiye</span>
+                        <span class="balance-amount">₺1,258.50</span>
+                    </div>
+                    <div class="user-actions">
+                        <button class="deposit-btn">
+                            <i class="fas fa-plus"></i>
+                            Yatır
+                        </button>
+                        <div class="user-menu">
+                            <button class="user-btn">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Ahmet K.</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="user-dropdown">
+                                <a href="#"><i class="fas fa-chart-line"></i> Hesabım</a>
+                                <a href="#"><i class="fas fa-history"></i> Bahis Geçmişi</a>
+                                <a href="#"><i class="fas fa-gift"></i> Bonuslar</a>
+                                <a href="#"><i class="fas fa-cog"></i> Ayarlar</a>
+                                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Çıkış</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <div class="sidebar-header">
+                <h3>Spor Dalları</h3>
+            </div>
+            
+            <!-- Quick Access -->
+            <div class="quick-access">
+                <a href="#" class="quick-item active" onclick="selectSport('futbol')">
+                    <i class="fas fa-futbol"></i>
+                    <span>Futbol</span>
+                    <span class="match-count" id="futbol-count">0</span>
+                </a>
+                <a href="#" class="quick-item" onclick="selectSport('basketbol')">
+                    <i class="fas fa-basketball-ball"></i>
+                    <span>Basketbol</span>
+                    <span class="match-count" id="basketbol-count">0</span>
+                </a>
+                <a href="#" class="quick-item" onclick="selectSport('tenis')">
+                    <i class="fas fa-table-tennis"></i>
+                    <span>Tenis</span>
+                    <span class="match-count" id="tenis-count">0</span>
+                </a>
+                <a href="#" class="quick-item" onclick="selectSport('voleybol')">
+                    <i class="fas fa-volleyball-ball"></i>
+                    <span>Voleybol</span>
+                    <span class="match-count" id="voleybol-count">0</span>
+                </a>
+            </div>
+
+            <!-- Live Matches -->
+            <div class="live-section">
+                <h4>Canlı Maçlar <span class="live-dot"></span></h4>
+                <div class="live-matches" id="liveMatches">
+                    <div class="live-match">
+                        <div class="teams">
+                            <span>Barcelona</span>
+                            <span>vs</span>
+                            <span>Real Madrid</span>
+                        </div>
+                        <div class="live-score">2-1</div>
+                        <div class="live-time">68'</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promotions -->
+            <div class="promo-section">
+                <div class="promo-card">
+                    <h4>Hoşgeldin Bonusu</h4>
+                    <p>%100 bonus + 250TL</p>
+                    <button class="promo-btn">Katıl</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Content Header -->
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <span>Ana Sayfa</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Spor Bahisleri</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span id="currentSportName">Futbol</span>
+                </div>
+                
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalMatches">0</span>
+                        <span class="stat-label">Toplam Maç</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="liveCount">0</span>
+                        <span class="stat-label">Canlı</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-section">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" onclick="applyFilter('all')">
+                        <i class="fas fa-list"></i>
+                        Tümü
+                    </button>
+                    <button class="filter-tab" onclick="applyFilter('live')">
+                        <i class="fas fa-broadcast-tower"></i>
+                        Canlı
+                        <span class="live-indicator">LIVE</span>
+                    </button>
+                    <button class="filter-tab" onclick="applyFilter('today')">
+                        <i class="fas fa-calendar-day"></i>
+                        Bugün
+                    </button>
+                    <button class="filter-tab" onclick="applyFilter('tomorrow')">
+                        <i class="fas fa-calendar-plus"></i>
+                        Yarın
+                    </button>
+                    <button class="filter-tab" onclick="applyFilter('favorites')">
+                        <i class="fas fa-star"></i>
+                        Favoriler
+                    </button>
+                </div>
+                
+                <div class="filter-options">
+                    <select class="filter-select" onchange="sortMatches(this.value)">
+                        <option value="time">Zamana Göre</option>
+                        <option value="league">Lige Göre</option>
+                        <option value="odds">Orana Göre</option>
+                    </select>
+                    
+                    <div class="view-toggle">
+                        <button class="view-btn active" onclick="setView('grid')">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" onclick="setView('list')">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                    
+                    <input type="text" class="search-input" placeholder="Takım veya lig ara..." onkeyup="searchMatches(this.value)">
+                </div>
+            </div>
+
+            <!-- Matches Container -->
+            <div class="matches-container" id="matchesContainer">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <span>Maçlar yükleniyor...</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <!-- Bet Slip -->
+            <div class="bet-slip">
+                <div class="slip-header">
+                    <h3>Bahis Kuponu</h3>
+                    <span class="slip-count" id="betCount">0</span>
+                </div>
+                
+                <div class="slip-content" id="betSlipContent">
+                    <div class="empty-slip">
+                        <i class="fas fa-ticket-alt"></i>
+                        <p>Bahis seçiniz</p>
+                    </div>
+                </div>
+                
+                <div class="slip-footer" id="slipFooter" style="display: none;">
+                    <div class="stake-input">
+                        <label>Bahis Tutarı</label>
+                        <input type="number" id="stakeAmount" placeholder="0.00" min="5" max="10000">
+                        <span class="currency">TL</span>
+                    </div>
+                    
+                    <div class="slip-summary">
+                        <div class="summary-row">
+                            <span>Toplam Oran:</span>
+                            <span id="totalOdds">0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Kazanç:</span>
+                            <span id="potentialWin">₺0.00</span>
+                        </div>
+                    </div>
+                    
+                    <button class="place-bet-btn" onclick="placeBets()">
+                        <i class="fas fa-check"></i>
+                        Bahsi Onayla
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Bets -->
+            <div class="quick-bets">
+                <h4>Hızlı Bahisler</h4>
+                <div class="quick-amounts">
+                    <button onclick="setQuickStake(10)">10₺</button>
+                    <button onclick="setQuickStake(25)">25₺</button>
+                    <button onclick="setQuickStake(50)">50₺</button>
+                    <button onclick="setQuickStake(100)">100₺</button>
+                </div>
+            </div>
+
+            <!-- Popular Matches -->
+            <div class="popular-section">
+                <h4>Popüler Maçlar</h4>
+                <div class="popular-matches" id="popularMatches">
+                    <!-- Popular matches will be loaded here -->
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Match Details Modal -->
+    <div class="modal-overlay" id="matchModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Maç Detayları</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="kolay-script.js"></script>
+</body>
+</html>

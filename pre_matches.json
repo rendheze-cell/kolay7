@@ -1,0 +1,316 @@
+{
+  "matches": [
+    {
+      "id": "101",
+      "time": "14:00",
+      "date": "2026-02-11",
+      "home_team": "Fenerbahçe",
+      "away_team": "Galatasaray",
+      "league": "Türkiye - Süper Lig",
+      "odds": {
+        "1": 2.15,
+        "X": 3.50,
+        "2": 3.80,
+        "1X": 1.35,
+        "X2": 2.10,
+        "12": 2.55,
+        "over_0_5": 1.15,
+        "under_0_5": 5.50,
+        "over_1_5": 1.45,
+        "under_1_5": 2.75,
+        "over_2_5": 1.75,
+        "under_2_5": 2.05,
+        "over_3_5": 2.80,
+        "under_3_5": 1.42,
+        "both_score_yes": 1.65,
+        "both_score_no": 2.20
+      }
+    },
+    {
+      "id": "102",
+      "time": "17:00",
+      "date": "2026-02-11",
+      "home_team": "Beşiktaş",
+      "away_team": "Trabzonspor",
+      "league": "Türkiye - Süper Lig",
+      "odds": {
+        "1": 1.95,
+        "X": 3.40,
+        "2": 4.20,
+        "1X": 1.30,
+        "X2": 2.15,
+        "12": 2.35,
+        "over_0_5": 1.12,
+        "under_0_5": 6.00,
+        "over_1_5": 1.40,
+        "under_1_5": 2.90,
+        "over_2_5": 1.65,
+        "under_2_5": 2.20,
+        "over_3_5": 2.60,
+        "under_3_5": 1.48,
+        "both_score_yes": 1.70,
+        "both_score_no": 2.10
+      }
+    },
+    {
+      "id": "103",
+      "time": "19:30",
+      "date": "2026-02-11",
+      "home_team": "Juventus",
+      "away_team": "AC Milan",
+      "league": "İtalya - Serie A",
+      "odds": {
+        "1": 2.10,
+        "X": 3.60,
+        "2": 3.90,
+        "1X": 1.38,
+        "X2": 2.05,
+        "12": 2.45,
+        "over_0_5": 1.14,
+        "under_0_5": 5.75,
+        "over_1_5": 1.43,
+        "under_1_5": 2.80,
+        "over_2_5": 1.70,
+        "under_2_5": 2.10,
+        "over_3_5": 2.70,
+        "under_3_5": 1.45,
+        "both_score_yes": 1.68,
+        "both_score_no": 2.15
+      }
+    },
+    {
+      "id": "104",
+      "time": "20:00",
+      "date": "2026-02-11",
+      "home_team": "Manchester City",
+      "away_team": "Manchester United",
+      "league": "İngiltere - Premier League",
+      "odds": {
+        "1": 1.85,
+        "X": 3.80,
+        "2": 4.50,
+        "1X": 1.32,
+        "X2": 2.25,
+        "12": 2.10,
+        "over_0_5": 1.10,
+        "under_0_5": 6.50,
+        "over_1_5": 1.38,
+        "under_1_5": 3.00,
+        "over_2_5": 1.75,
+        "under_2_5": 2.05,
+        "over_3_5": 2.55,
+        "under_3_5": 1.50,
+        "both_score_yes": 1.72,
+        "both_score_no": 2.08
+      }
+    },
+    {
+      "id": "105",
+      "time": "18:00",
+      "date": "2026-02-11",
+      "home_team": "Real Madrid",
+      "away_team": "Barcelona",
+      "league": "İspanya - La Liga",
+      "odds": {
+        "1": 2.20,
+        "X": 3.55,
+        "2": 3.70,
+        "1X": 1.40,
+        "X2": 2.08,
+        "12": 2.60,
+        "over_0_5": 1.16,
+        "under_0_5": 5.25,
+        "over_1_5": 1.46,
+        "under_1_5": 2.70,
+        "over_2_5": 1.72,
+        "under_2_5": 2.08,
+        "over_3_5": 2.75,
+        "under_3_5": 1.43,
+        "both_score_yes": 1.66,
+        "both_score_no": 2.18
+      }
+    },
+    {
+      "id": "106",
+      "time": "15:30",
+      "date": "2026-02-11",
+      "home_team": "Bayern Munich",
+      "away_team": "Borussia Dortmund",
+      "league": "Almanya - Bundesliga",
+      "odds": {
+        "1": 2.05,
+        "X": 3.65,
+        "2": 4.00,
+        "1X": 1.36,
+        "X2": 2.12,
+        "12": 2.50,
+        "over_2_5": 1.80,
+        "under_2_5": 2.00
+      }
+    },
+    {
+      "id": "107",
+      "time": "21:00",
+      "date": "2026-02-11",
+      "home_team": "Paris Saint-Germain",
+      "away_team": "Lyon",
+      "league": "Fransa - Ligue 1",
+      "odds": {
+        "1": 1.72,
+        "X": 4.00,
+        "2": 5.20,
+        "1X": 1.28,
+        "X2": 2.35,
+        "12": 1.95,
+        "over_2_5": 1.78,
+        "under_2_5": 2.02
+      }
+    },
+    {
+      "id": "108",
+      "time": "16:45",
+      "date": "2026-02-11",
+      "home_team": "Ajax",
+      "away_team": "PSV Eindhoven",
+      "league": "Hollanda - Eredivisie",
+      "odds": {
+        "1": 2.35,
+        "X": 3.40,
+        "2": 3.45,
+        "1X": 1.45,
+        "X2": 1.95,
+        "12": 2.80,
+        "over_2_5": 1.68,
+        "under_2_5": 2.15
+      }
+    },
+    {
+      "id": "109",
+      "time": "20:30",
+      "date": "2026-02-11",
+      "home_team": "Benfica",
+      "away_team": "Porto",
+      "league": "Portekiz - Primeira Liga",
+      "odds": {
+        "1": 2.25,
+        "X": 3.50,
+        "2": 3.80,
+        "1X": 1.42,
+        "X2": 2.00,
+        "12": 2.55,
+        "over_2_5": 1.75,
+        "under_2_5": 2.05
+      }
+    },
+    {
+      "id": "110",
+      "time": "19:00",
+      "date": "2026-02-11",
+      "home_team": "Kasımpaşa",
+      "away_team": "Atakaş Hatayspor",
+      "league": "Türkiye - Süper Lig",
+      "odds": {
+        "1": 2.45,
+        "X": 3.30,
+        "2": 3.15,
+        "1X": 1.50,
+        "X2": 1.85,
+        "12": 2.70,
+        "over_2_5": 1.70,
+        "under_2_5": 2.10
+      }
+    },
+    {
+      "id": "111",
+      "time": "18:30",
+      "date": "2026-02-12",
+      "home_team": "Rayo Vallecano",
+      "away_team": "Getafe",
+      "league": "İspanya - La Liga",
+      "odds": {
+        "1": 2.55,
+        "X": 3.15,
+        "2": 3.00,
+        "1X": 1.55,
+        "X2": 1.78,
+        "12": 2.85,
+        "over_2_5": 1.72,
+        "under_2_5": 2.08
+      }
+    },
+    {
+      "id": "112",
+      "time": "14:00",
+      "date": "2026-02-12",
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Chelsea",
+      "league": "İngiltere - Premier League",
+      "odds": {
+        "1": 2.80,
+        "X": 3.20,
+        "2": 2.85,
+        "1X": 1.62,
+        "X2": 1.73,
+        "12": 3.05,
+        "over_2_5": 1.68,
+        "under_2_5": 2.15
+      }
+    },
+    {
+      "id": "113",
+      "time": "20:45",
+      "date": "2026-02-12",
+      "home_team": "Napoli",
+      "away_team": "AS Roma",
+      "league": "İtalya - Serie A",
+      "odds": {
+        "1": 2.00,
+        "X": 3.70,
+        "2": 4.10,
+        "1X": 1.33,
+        "X2": 2.20,
+        "12": 2.30,
+        "over_2_5": 1.78,
+        "under_2_5": 2.02
+      }
+    },
+    {
+      "id": "114",
+      "time": "19:30",
+      "date": "2026-02-12",
+      "home_team": "Sevilla",
+      "away_team": "Real Sociedad",
+      "league": "İspanya - La Liga",
+      "odds": {
+        "1": 2.10,
+        "X": 3.60,
+        "2": 3.90,
+        "1X": 1.38,
+        "X2": 2.05,
+        "12": 2.45,
+        "over_2_5": 1.75,
+        "under_2_5": 2.05
+      }
+    },
+    {
+      "id": "115",
+      "time": "15:00",
+      "date": "2026-02-12",
+      "home_team": "Hoffenheim",
+      "away_team": "RB Leipzig",
+      "league": "Almanya - Bundesliga",
+      "odds": {
+        "1": 3.40,
+        "X": 3.00,
+        "2": 2.50,
+        "1X": 1.70,
+        "X2": 1.60,
+        "12": 3.70,
+        "over_2_5": 1.65,
+        "under_2_5": 2.20
+      }
+    }
+  ],
+  "updated_at": "2026-02-11T11:50:00.000Z",
+  "total_matches": 15
+}

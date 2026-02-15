@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>kolay724 - Ana Sayfa</title>
+    <link rel="stylesheet" href="new-main-styles.css?t=20260214">
+</head>
+<body>
+    <!-- İlk Yükleme - Aktif Sekmeyi Ayarla -->
+    <script>
+        // Sayfa yüklenir yüklenmez localStorage'dan aktif sekmeyi oku
+        (function() {
+            const lastActiveTab = localStorage.getItem('lastActiveTab') || 'CANLI BAHİS';
+            console.log('🚀 İlk yükleme - Aktif sekme:', lastActiveTab);
+            
+            // Sayfa yüklenirken doğru bölümleri göster
+            window.addEventListener('DOMContentLoaded', function() {
+                const liveSection = document.getElementById('liveMatchesSection');
+                const normalSection = document.getElementById('normalMenuSection');
+                const filterSection = document.getElementById('filterSection');
+                const matchesSection = document.querySelector('.matches-section');
+                const detailSection = document.getElementById('liveMatchDetailSection');
+                const kuponSection = document.getElementById('kuponYonetimSection');
+                const rightSidebar = document.querySelector('.right-sidebar');
+                
+                if (lastActiveTab === 'CANLI BAHİS') {
+                    if (liveSection) liveSection.style.display = 'block';
+                    if (normalSection) normalSection.style.display = 'none';
+                    if (filterSection) filterSection.style.display = 'none';
+                    if (matchesSection) matchesSection.style.display = 'none';
+                    if (detailSection) detailSection.style.display = 'none';
+                    if (kuponSection) kuponSection.style.display = 'none';
+                    if (rightSidebar) rightSidebar.style.display = 'block';
+                } else if (lastActiveTab === 'FUTBOL') {
+                    if (liveSection) liveSection.style.display = 'none';
+                    if (normalSection) normalSection.style.display = 'block';
+                    if (filterSection) filterSection.style.display = 'block';
+                    if (matchesSection) matchesSection.style.display = 'block';
+                    if (detailSection) detailSection.style.display = 'none';
+                    if (kuponSection) kuponSection.style.display = 'none';
+                    if (rightSidebar) rightSidebar.style.display = 'block';
+                } else {
+                    // Diğer sekmeler için varsayılan
+                    if (liveSection) liveSection.style.display = 'none';
+                    if (normalSection) normalSection.style.display = 'block';
+                    if (filterSection) filterSection.style.display = 'none';
+                    if (matchesSection) matchesSection.style.display = 'none';
+                    if (detailSection) detailSection.style.display = 'none';
+                    if (kuponSection) kuponSection.style.display = 'none';
+                    if (rightSidebar) rightSidebar.style.display = 'block';
+                }
+                
+                // Doğru tab'ı aktif yap
+                const allTabs = document.querySelectorAll('.sport-tab');
+                allTabs.forEach(tab => {
+                    const tabText = tab.textContent.trim().toUpperCase();
+                    if (tabText.includes(lastActiveTab.replace('İ', 'I'))) {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+            });
+        })();
+    </script>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <a href="#" class="logo-link" style="text-decoration: none;" onclick="selectSportTab(document.querySelectorAll('.sport-tab')[1], 'FUTBOL'); return false;">
+                <div class="logo">
+                    <span class="kolay">kolay</span><span class="number">724</span>
+                </div>
+            </a>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <span class="mesaj-button">Mobil Sürüm</span>
+                <span class="bonus-button" id="themeToggleBtn" onclick="window.toggleTheme()">Tema 2</span>
+                <span class="welcome-text">Hoşgeldin : <span class="current-username">Admin</span></span>
+                <span class="balance-label">Bakiye - Sanal TL</span>
+                <span class="balance" id="bakiyeSanalTL">₺ 0</span>
+                <span class="nav-links">
+                    <a href="kuponlarim.html" class="menu-link" id="kuponlarimBtn">📄 KUPONLARIM</a> | 
+                    <a href="#" class="menu-link" id="hesabimBtn" onclick="window.openHesabim(); return false;">👤 HESABIM</a> | 
+                    <a href="#" class="menu-link" id="cikisBtn" onclick="window.logoutUser(); return false;">ÇIKIŞ</a>
+                </span>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Menu -->
+        <div class="mobile-dropdown" id="mobileDropdown">
+            <div class="mobile-info-item">Mobil Sürüm</div>
+            <div class="mobile-info-item" id="mobileThemeToggleBtn" onclick="window.toggleTheme()">Tema 2</div>
+            <div class="mobile-info-item">Hoşgeldin : <span class="mobile-username">Admin</span></div>
+            <div class="mobile-info-item">Bakiye: ₺ 0.00</div>
+                        <div class="mobile-info-item">Sanal TL: <span id="mobileSanalBalance">0</span></div>
+            <div class="mobile-menu-divider"></div>
+            <a href="kuponlarim.html" class="mobile-menu-link" id="mobileKuponlarimBtn">📄 KUPONLARIM</a>
+            <a href="#" class="mobile-menu-link" id="mobileHesabimBtn" onclick="window.openHesabim(); return false;">👤 HESABIM</a>
+            <a href="#" class="mobile-menu-link" id="mobileCikisBtn" onclick="window.logoutUser(); return false;">ÇIKIŞ</a>
+        </div>
+    </header>
+
+    <!-- Spacer -->
+    <div class="header-spacer"></div>
+
+    <!-- Sports Menu -->
+    <div class="sports-menu">
+        <div class="sports-tabs">
+            <div class="sport-tab" onclick="selectSportTab(this, 'CANLI BAHİS')">
+                <span class="live-indicator">⚽</span>
+                <span>CANLI BAHİS</span>
+            </div>
+            <div class="sport-tab" onclick="selectSportTab(this, 'FUTBOL')">
+                <span class="sport-icon">⚽</span>
+                <span>FUTBOL</span>
+            </div>
+            <div class="sport-tab" onclick="selectSportTab(this, 'BASKETBOL')">
+                <span class="sport-icon">🏀</span>
+                <span>BASKETBOL</span>
+            </div>
+            <div class="sport-tab" onclick="selectSportTab(this, 'VOLEYBOL')">
+                <span class="sport-icon">🏐</span>
+                <span>VOLEYBOL</span>
+            </div>
+            <div class="sport-tab" onclick="selectSportTab(this, 'TENİS')">
+                <span class="sport-icon">🎾</span>
+                <span>TENİS</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcement Banner -->
+    <div class="announcement-banner">
+        <div class="announcement-wrapper">
+            <div class="announcement-box blink-animation">
+                Admin sistemde hatalı gördüğü orana müdahale yetkisine sahiptir.
+            </div>
+            <div class="announcement-box blink-animation">
+                kolay50.com ve kolay60.com adreslerinden siteye ulaşabilirsiniz.
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sol Sidebar -->
+        <aside class="left-sidebar">
+            <nav class="sidebar-nav" id="sidebarNav">
+                <!-- Canlı Maçlar -->
+                <div id="liveMatchesSection" style="display: block;">
+                    <div class="live-matches-header">
+                        <span class="live-dot">🔴</span>
+                        <span>CANLI MAÇLAR</span>
+                    </div>
+                    
+                    <!-- Arama Kutusu -->
+                    <div class="live-search-box">
+                        <input type="text" id="liveSearchInput" placeholder="Maç ara..." onkeyup="searchLiveMatches(this.value)">
+                        <button class="clear-search-btn" onclick="clearLiveSearch()" title="Aramayı Temizle">🗑️</button>
+                    </div>
+                    
+                    <!-- Tüm Maçları Aç Butonu -->
+                    <button class="expand-all-btn" id="expandAllBtn" onclick="toggleAllMatches()">
+                        <span id="expandAllIcon">+</span> Tüm Maçları Aç
+                    </button>
+                    
+                    <!-- Maçlarım Başlığı -->
+                    <div class="live-section-title" id="myMatchesSection" style="display: none;">
+                        <span>⭐ Maçlarım</span>
+                    </div>
+                    <div id="myMatchesList">
+                        <!-- Kupon yapılan maçlar buraya -->
+                    </div>
+                    
+                    <!-- Oynanan Başlığı -->
+                    <div class="live-section-title">
+                        <span>🔴 Oynanan (<span id="liveMatchCount">0</span>)</span>
+                    </div>
+                    
+                    <div id="liveMatchesList">
+                        <!-- Canlı maçlar buraya dinamik olarak yüklenecek -->
+                    </div>
+                </div>
+
+                <!-- Normal Menü -->
+                <div id="normalMenuSection" style="display: none;">
+                    <!-- Kupon Yönetimi -->
+                    <div class="nav-section">
+                        <div class="section-title">📁 Kupon Yönetimi</div>
+                        <div class="nav-item" data-target="bayi-cop-kutusu">Bayi Çöp Kutusu</div>
+                        <div class="nav-item" data-target="kuponlar-mod1">Kuponlar Mod 1</div>
+                        <div class="nav-item" data-target="kuponlar-mod2">Kuponlar Mod 2</div>
+                        <div class="nav-item" data-target="kazanan-kuponlar">Kazanan Kuponlar</div>
+                        <div class="nav-item" data-target="devam-eden-kuponlar">Devam Eden Kuponlar</div>
+                    </div>
+                    
+                    <!-- Hesabım -->
+                    <div class="nav-section">
+                        <div class="section-title">📁 Hesabım</div>
+                        <div class="nav-item" data-target="hesap-hareketleri1">Hesap Hareketleri 1</div>
+                        <div class="nav-item" data-target="hesap-hareketleri2">Hesap Hareketleri 2</div>
+                        <div class="nav-item" data-target="rapor-detay">Rapor Detay</div>
+                        <div class="nav-item" data-target="rapor-detay-gunluk">Rapor Detay Günlük</div>
+                        <div class="nav-item" data-target="sifre-degistir">Şifre Değiştir</div>
+                    </div>
+                    
+                    <!-- Mesaj & Duyuru -->
+                    <div class="nav-section">
+                        <div class="section-title">📁 Mesaj & Duyuru</div>
+                        <div class="nav-item" data-target="gelen-kutusu">Gelen Kutusu</div>
+                    </div>
+                    
+                    <!-- Videolar -->
+                    <div class="nav-section">
+                        <div class="section-title video-section">📹 Videolar</div>
+                    </div>
+                    
+                    <!-- Extra -->
+                    <div class="nav-section">
+                        <div class="section-title">📁 Extra</div>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Ana İçerik -->
+        <main class="main-content">
+            <!-- Canlı Maç Detayı Alanı -->
+            <div id="liveMatchDetailSection" style="display: none;">
+                <div class="live-match-detail-header">
+                    <button class="back-btn" onclick="closeLiveMatchDetail()">← Geri</button>
+                    <h3 id="matchDetailTitle">Maç Detayı</h3>
+                </div>
+                <div id="liveMatchDetailContent">
+                    <!-- Maç detayları buraya yüklenecek -->
+                </div>
+            </div>
+
+            <!-- Kupon Yönetimi Bölümü -->
+            <div id="kuponYonetimSection" style="display: none;">
+                <div class="kupon-header">
+                    <h3 id="kuponSectionTitle">Kuponlar Mod 1</h3>
+                </div>
+                
+                <!-- Kupon Filtreleme -->
+                <div class="kupon-filter">
+                    <input type="text" id="filterKod" class="kupon-filter-input" placeholder="Kod" onkeyup="applyKuponFilters()" />
+                    <select id="filterTarih" class="kupon-filter-select" onchange="applyKuponFilters()">
+                        <option value="">Tarih</option>
+                        <option value="0">Bugün</option>
+                        <option value="1">Son 1 Gün</option>
+                        <option value="2">Son 2 Gün</option>
+                        <option value="3">Son 3 Gün</option>
+                        <option value="5">Son 5 Gün</option>
+                        <option value="7">Son 7 Gün</option>
+                        <option value="10">Son 10 Gün</option>
+                    </select>
+                    <label class="kupon-filter-label">Canlı:</label>
+                    <select id="filterCanli" class="kupon-filter-select" onchange="applyKuponFilters()">
+                        <option value="hepsi" selected>Hepsi</option>
+                        <option value="canli">Sadece Canlı</option>
+                        <option value="normal">Sadece Normal</option>
+                        <option value="kombine">Kombine</option>
+                    </select>
+                    <label class="kupon-filter-label">Durum:</label>
+                    <select id="filterDurum" class="kupon-filter-select" onchange="applyKuponFilters()">
+                        <option value="hepsi" selected>Hepsi</option>
+                        <option value="kazanan">Kazandı</option>
+                        <option value="kaybeden">Kaybetti</option>
+                        <option value="devam">Bahis Açık</option>
+                        <option value="iptal">İptal</option>
+                    </select>
+                    <button class="kupon-filter-clear" onclick="clearKuponFilters()">🗑️</button>
+                    <button class="kupon-filter-apply" onclick="applyKuponFilters()">Filtrele</button>
+                </div>
+                
+                <!-- Kupon Özet İstatistikleri (Tek Satır) -->
+                <div class="kupon-stats-inline">
+                    <span class="stat-inline">Toplam: <strong id="totalCouponsCount">0</strong> (<strong id="totalCouponsAmount">0.00</strong>)</span>
+                    <span class="stat-inline stat-success">Kazanan: <strong id="wonCouponsCount">0</strong> (<strong id="wonCouponsAmount">0.00</strong>)</span>
+                    <span class="stat-inline stat-danger">Kaybeden: <strong id="lostCouponsCount">0</strong> (<strong id="lostCouponsAmount">0.00</strong>)</span>
+                    <span class="stat-inline stat-warning">Bahis Açık: <strong id="openCouponsCount">0</strong> (<strong id="openCouponsAmount">0.00</strong>)</span>
+                    <span class="stat-inline stat-info">İptal: <strong id="cancelledCouponsCount">0</strong></span>
+                    <span class="stat-inline stat-net">Net: <strong id="netProfit">0.00</strong></span>
+                </div>
+                
+                <!-- Kupon Tablosu -->
+                <div class="kupon-table-container">
+                    <table class="kupon-table">
+                        <thead>
+                            <tr>
+                                <th>Kod</th>
+                                <th>Web Id</th>
+                                <th>Bayi</th>
+                                <th>Sahibi</th>
+                                <th>Tarih</th>
+                                <th>Maç Sayısı</th>
+                                <th>Yatırılan</th>
+                                <th>Oran</th>
+                                <th>Kazanç</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kuponTableBody">
+                            <!-- Kuponlar buraya yüklenecek -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- Kuponlar Mod 2 Bölümü (Fotoğraftaki gibi) -->
+            <div id="kuponlarMod2Section" style="display: none;">
+                <div class="kupon-header">
+                    <h3>Kupon Listesi</h3>
+                </div>
+                <div class="mod2-warning-bar">Uyarı: Seçmek istediğiniz satıra sadece bir defa tıklayın</div>
+                <!-- Filtre Barı -->
+                <div class="mod2-filter-bar">
+                    <label>Maç Kodu:</label>
+                    <input type="text" id="mod2FilterKod" class="mod2-filter-input" />
+                    <label>Durum:</label>
+                    <select id="mod2FilterDurum" class="mod2-filter-select">
+                        <option value="">Hepsi</option>
+                        <option value="kazanan">Kazanan</option>
+                        <option value="kaybeden">Kaybeden</option>
+                        <option value="devam">Devam Eden</option>
+                        <option value="iptal">İptal</option>
+                    </select>
+                    <label>Kupon Tipi:</label>
+                    <select id="mod2FilterTip" class="mod2-filter-select">
+                        <option value="">Hepsi (Canlı+Normal+Kombine)</option>
+                        <option value="canli">Canlı</option>
+                        <option value="normal">Normal</option>
+                        <option value="kombine">Kombine</option>
+                    </select>
+                    <label>Tarih Aralığı:</label>
+                    <input type="date" id="mod2FilterDateStart" class="mod2-filter-date" />
+                    <input type="date" id="mod2FilterDateEnd" class="mod2-filter-date" />
+                    <button class="mod2-filter-apply" id="mod2FilterApply">Görüntüle</button>
+                </div>
+                <!-- Özet Tablo Alanı -->
+                <div class="mod2-summary-tables">
+                    <table class="mod2-summary-table" id="mod2SummaryTekliHaric">
+                        <thead><tr><th>Tekli Hariç Ciro</th><th>Kupon Adedi</th><th>Miktar</th></tr></thead>
+                        <tbody>
+                            <tr><td>Kazanan Kupon</td><td id="tekliHaricKazananCount">0</td><td id="tekliHaricKazananAmount">0.00</td></tr>
+                            <tr><td>Kaybeden Kupon</td><td id="tekliHaricKaybedenCount">0</td><td id="tekliHaricKaybedenAmount">0.00</td></tr>
+                            <tr><td>Devam Eden Kupon</td><td id="tekliHaricDevamCount">0</td><td id="tekliHaricDevamAmount">0.00</td></tr>
+                            <tr><td>Toplam</td><td id="tekliHaricTotalCount">0</td><td id="tekliHaricTotalAmount">0.00</td></tr>
+                            <tr><td>Kazanan K. Tutar</td><td id="tekliHaricKazananTutar">0</td><td></td></tr>
+                        </tbody>
+                    </table>
+                    <table class="mod2-summary-table" id="mod2SummaryTekli">
+                        <thead><tr><th>Tekli Ciro</th><th>Kupon Adedi</th><th>Miktar</th></tr></thead>
+                        <tbody>
+                            <tr><td>Kazanan Kupon</td><td id="tekliKazananCount">0</td><td id="tekliKazananAmount">0.00</td></tr>
+                            <tr><td>Kaybeden Kupon</td><td id="tekliKaybedenCount">0</td><td id="tekliKaybedenAmount">0.00</td></tr>
+                            <tr><td>Devam Eden Kupon</td><td id="tekliDevamCount">0</td><td id="tekliDevamAmount">0.00</td></tr>
+                            <tr><td>Toplam</td><td id="tekliTotalCount">0</td><td id="tekliTotalAmount">0.00</td></tr>
+                            <tr><td>Kazanan K. Tutar</td><td id="tekliKazananTutar">0</td><td></td></tr>
+                        </tbody>
+                    </table>
+                    <table class="mod2-summary-table" id="mod2SummaryToplam">
+                        <thead><tr><th>Toplam Ciro</th><th>Kupon Adedi</th><th>Miktar</th></tr></thead>
+                        <tbody>
+                            <tr><td>Kazanan Kupon</td><td id="toplamKazananCount">0</td><td id="toplamKazananAmount">0.00</td></tr>
+                            <tr><td>Kaybeden Kupon</td><td id="toplamKaybedenCount">0</td><td id="toplamKaybedenAmount">0.00</td></tr>
+                            <tr><td>Devam Eden Kupon</td><td id="toplamDevamCount">0</td><td id="toplamDevamAmount">0.00</td></tr>
+                            <tr><td>Toplam</td><td id="toplamTotalCount">0</td><td id="toplamTotalAmount">0.00</td></tr>
+                            <tr><td>Kazanan K. Tutar</td><td id="toplamKazananTutar">0</td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Kupon Listesi ve Butonlar -->
+                <div class="mod2-kupon-list-bar">
+                    <input type="text" id="mod2Arama" class="mod2-arama-input" placeholder="Arama" />
+                    <button class="mod2-btn" id="mod2Ekle">Ekle</button>
+                    <button class="mod2-btn" id="mod2Sms">Tekrar Sms Gönder</button>
+                    <button class="mod2-btn" id="mod2Yenile">Yenile</button>
+                    <button class="mod2-btn" id="mod2Sec">Seç/Seçme</button>
+                    <button class="mod2-btn mod2-success" id="mod2OdemeYapildi">Ödemesi Yapıldı</button>
+                    <button class="mod2-btn mod2-danger" id="mod2OdemeYapilmadi">Ödemesi Yapılmadı</button>
+                    <button class="mod2-btn mod2-danger" id="mod2Iptal">İptal Et</button>
+                    <button class="mod2-btn mod2-info" id="mod2Detay">Kupon Detayı</button>
+                </div>
+                <div class="mod2-kupon-table-container">
+                    <table class="mod2-kupon-table">
+                        <thead>
+                            <tr>
+                                <th>Seri No</th>
+                                <th>Web</th>
+                                <th>Sahibi</th>
+                                <th>T. Oran</th>
+                                <th>K. Maç</th>
+                                <th>Miktar</th>
+                                <th>Kazanç</th>
+                                <th>Kupon Durumu</th>
+                                <th>Ödeme Y</th>
+                                <th>Ödeme C</th>
+                                <th>Hesap Kesildi</th>
+                                <th>Tahsilat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mod2KuponTableBody">
+                            <!-- Kuponlar buraya yüklenecek -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Hesap Hareketleri 1 - Sanal TL Yönetimi -->
+            <div id="hesapHareketleriSection" class="hesap-section" style="display: none;">
+                <div class="hesap-card">
+                    <div class="hesap-card-header">
+                        <div>
+                            <h3>Sanal TL Yönetimi</h3>
+                            <p class="hesap-subtext">Admin sınırsız Sanal TL üretebilir; işlemler sadece bu sitede geçerlidir.</p>
+                        </div>
+                        <div class="hesap-badges">
+                            <span class="hesap-pill info">Toplam Sanal TL: <span id="totalSanalTL">0</span></span>
+                            <span class="hesap-pill success">Aktif kullanıcı: <span class="current-username">Admin</span></span>
+                        </div>
+                    </div>
+
+                    <div class="hesap-actions">
+                        <div class="hesap-row">
+                            <span class="hesap-label">Yatır</span>
+                            <select id="sanalDepositUser" class="hesap-select"></select>
+                            <input id="sanalDepositAmount" type="number" min="1" step="1" class="hesap-input" placeholder="Miktar" />
+                            <button id="sanalDepositBtn" class="hesap-btn primary">Yatır</button>
+                        </div>
+                        <div class="hesap-row">
+                            <span class="hesap-label">Çek</span>
+                            <select id="sanalWithdrawUser" class="hesap-select"></select>
+                            <input id="sanalWithdrawAmount" type="number" min="1" step="1" class="hesap-input" placeholder="Miktar" />
+                            <button id="sanalWithdrawBtn" class="hesap-btn danger">Çek</button>
+                        </div>
+                    </div>
+
+                    <div class="hesap-grid">
+                        <div class="hesap-box">
+                            <div class="hesap-box-title">Bekleyen İstekler</div>
+                            <div id="sanalRequestList" class="hesap-list">
+                                <div class="hesap-empty">Henüz bekleyen istek yok.</div>
+                            </div>
+                        </div>
+                        <div class="hesap-box">
+                            <div class="hesap-box-title">Hesap Hareketleri</div>
+                            <table class="hesap-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tarih</th>
+                                        <th>Kullanıcı</th>
+                                        <th>İşlem</th>
+                                        <th>Tutar</th>
+                                        <th>İşlemi Yapan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="hesapHareketleriList">
+                                    <tr class="hesap-empty-row"><td colspan="5">Henüz hareket yok.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hesap Hareketleri 2 - Finansal İşlemler Tablosu -->
+            <div id="hesapHareketleri2Section" class="hh2-section" style="display: none;">
+                <div class="hh2-container">
+                    <!-- Header -->
+                    <div class="hh2-header">
+                        <div class="hh2-title">
+                            <span>💰</span>
+                            <span>Finansal İşlem Hareketleri</span>
+                        </div>
+                        <div class="hh2-export-btns">
+                            <button class="hh2-export-btn" onclick="exportHH2Excel()">📊 Excel</button>
+                            <button class="hh2-export-btn" onclick="exportHH2PDF()">📄 PDF</button>
+                            <button class="hh2-export-btn" onclick="refreshHH2Data()">🔄 Yenile</button>
+                        </div>
+                    </div>
+
+                    <!-- Özet Kartları -->
+                    <div class="hh2-summary-cards">
+                        <div class="hh2-summary-card deposit">
+                            <div class="hh2-card-icon">💵</div>
+                            <div class="hh2-card-label">Toplam Yatırım</div>
+                            <div class="hh2-card-value positive" id="hh2TotalDeposit">₺0</div>
+                        </div>
+                        <div class="hh2-summary-card withdraw">
+                            <div class="hh2-card-icon">💸</div>
+                            <div class="hh2-card-label">Toplam Çekim</div>
+                            <div class="hh2-card-value negative" id="hh2TotalWithdraw">₺0</div>
+                        </div>
+                        <div class="hh2-summary-card net">
+                            <div class="hh2-card-icon">📊</div>
+                            <div class="hh2-card-label">Net Bakiye</div>
+                            <div class="hh2-card-value" id="hh2NetBalance">₺0</div>
+                        </div>
+                        <div class="hh2-summary-card total">
+                            <div class="hh2-card-icon">📋</div>
+                            <div class="hh2-card-label">Toplam İşlem</div>
+                            <div class="hh2-card-value" id="hh2TotalCount">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Filtre Çubuğu -->
+                    <div class="hh2-filter-bar">
+                        <div class="hh2-filter-group">
+                            <label class="hh2-filter-label">Başlangıç Tarihi</label>
+                            <input type="date" id="hh2StartDate" class="hh2-filter-date">
+                        </div>
+                        <div class="hh2-filter-group">
+                            <label class="hh2-filter-label">Bitiş Tarihi</label>
+                            <input type="date" id="hh2EndDate" class="hh2-filter-date">
+                        </div>
+                        <div class="hh2-filter-group">
+                            <label class="hh2-filter-label">İşlem Tipi</label>
+                            <select id="hh2TypeFilter" class="hh2-filter-select">
+                                <option value="">Tümü</option>
+                                <option value="deposit">Yatırma</option>
+                                <option value="withdraw">Çekme</option>
+                            </select>
+                        </div>
+                        <div class="hh2-filter-group">
+                            <label class="hh2-filter-label">Kullanıcı Ara</label>
+                            <input type="text" id="hh2UserSearch" class="hh2-filter-input" placeholder="Kullanıcı adı...">
+                        </div>
+                        <div class="hh2-filter-group">
+                            <label class="hh2-filter-label">Durum</label>
+                            <select id="hh2StatusFilter" class="hh2-filter-select">
+                                <option value="">Tümü</option>
+                                <option value="completed">Tamamlandı</option>
+                                <option value="pending">Beklemede</option>
+                                <option value="cancelled">İptal</option>
+                            </select>
+                        </div>
+                        <div class="hh2-filter-group" style="margin-top: auto;">
+                            <button class="hh2-filter-btn primary" onclick="applyHH2Filters()">🔍 Filtrele</button>
+                        </div>
+                        <div class="hh2-filter-group" style="margin-top: auto;">
+                            <button class="hh2-filter-btn secondary" onclick="clearHH2Filters()">✖ Temizle</button>
+                        </div>
+                    </div>
+
+                    <!-- Tablo -->
+                    <div class="hh2-table-container">
+                        <table class="hh2-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarih/Saat</th>
+                                    <th>Kullanıcı</th>
+                                    <th class="center">İşlem Tipi</th>
+                                    <th class="right">Tutar</th>
+                                    <th class="right">Önceki Bakiye</th>
+                                    <th class="right">Yeni Bakiye</th>
+                                    <th class="right">Toplam Bakiye</th>
+                                    <th class="center">Durum</th>
+                                    <th>İşlemi Yapan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hh2TableBody">
+                                <!-- Veriler JavaScript ile doldurulacak -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="hh2-pagination">
+                        <div class="hh2-page-info">
+                            <span id="hh2PageInfo">0 kayıttan 0-0 arası gösteriliyor</span>
+                        </div>
+                        <div class="hh2-page-controls">
+                            <select id="hh2PageSize" class="hh2-page-size" onchange="changeHH2PageSize()">
+                                <option value="10">10 / sayfa</option>
+                                <option value="25">25 / sayfa</option>
+                                <option value="50">50 / sayfa</option>
+                                <option value="100">100 / sayfa</option>
+                            </select>
+                            <button class="hh2-page-btn" id="hh2PrevPage" onclick="hh2PrevPage()">◀ Önceki</button>
+                            <span id="hh2PageNumbers"></span>
+                            <button class="hh2-page-btn" id="hh2NextPage" onclick="hh2NextPage()">Sonraki ▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Şifre Değiştir Bölümü -->
+            <div id="sifreDegistirSection" class="pwd-section" style="display: none;">
+                <div class="pwd-container">
+                    <!-- Header -->
+                    <div class="pwd-header">
+                        <div class="pwd-icon">🔐</div>
+                        <h2 class="pwd-title">Şifre Değiştir</h2>
+                        <p class="pwd-subtitle">Hesap güvenliğiniz için şifrenizi düzenli olarak değiştirin</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form class="pwd-form" id="passwordChangeForm" onsubmit="return handlePasswordChange(event)">
+                        <!-- Mevcut Şifre -->
+                        <div class="pwd-field">
+                            <label class="pwd-label">
+                                Mevcut Şifre <span class="required">*</span>
+                            </label>
+                            <div class="pwd-input-wrapper">
+                                <input type="password" id="currentPassword" class="pwd-input" 
+                                       placeholder="Mevcut şifrenizi girin" required>
+                                <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('currentPassword', this)">
+                                    👁️
+                                </button>
+                            </div>
+                            <div class="pwd-hint" id="currentPasswordHint"></div>
+                        </div>
+
+                        <!-- Yeni Şifre -->
+                        <div class="pwd-field">
+                            <label class="pwd-label">
+                                Yeni Şifre <span class="required">*</span>
+                            </label>
+                            <div class="pwd-input-wrapper">
+                                <input type="password" id="newPassword" class="pwd-input" 
+                                       placeholder="Yeni şifrenizi girin" 
+                                       oninput="checkPasswordStrength()" required>
+                                <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('newPassword', this)">
+                                    👁️
+                                </button>
+                            </div>
+                            <!-- Şifre Gücü -->
+                            <div class="pwd-strength">
+                                <div class="pwd-strength-bar">
+                                    <div class="pwd-strength-fill" id="passwordStrengthBar"></div>
+                                </div>
+                                <div class="pwd-strength-text" id="passwordStrengthText"></div>
+                            </div>
+                        </div>
+
+                        <!-- Şifre Gereksinimleri -->
+                        <div class="pwd-requirements">
+                            <div class="pwd-req-title">Şifre Gereksinimleri</div>
+                            <div class="pwd-req-item" id="reqLength">
+                                <span class="pwd-req-icon">✓</span>
+                                <span>En az 6 karakter</span>
+                            </div>
+                            <div class="pwd-req-item" id="reqUppercase">
+                                <span class="pwd-req-icon">✓</span>
+                                <span>En az 1 büyük harf (A-Z)</span>
+                            </div>
+                            <div class="pwd-req-item" id="reqLowercase">
+                                <span class="pwd-req-icon">✓</span>
+                                <span>En az 1 küçük harf (a-z)</span>
+                            </div>
+                            <div class="pwd-req-item" id="reqNumber">
+                                <span class="pwd-req-icon">✓</span>
+                                <span>En az 1 rakam (0-9)</span>
+                            </div>
+                        </div>
+
+                        <!-- Yeni Şifre Tekrar -->
+                        <div class="pwd-field">
+                            <label class="pwd-label">
+                                Yeni Şifre (Tekrar) <span class="required">*</span>
+                            </label>
+                            <div class="pwd-input-wrapper">
+                                <input type="password" id="confirmPassword" class="pwd-input" 
+                                       placeholder="Yeni şifrenizi tekrar girin" 
+                                       oninput="checkPasswordMatch()" required>
+                                <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('confirmPassword', this)">
+                                    👁️
+                                </button>
+                            </div>
+                            <div class="pwd-hint" id="confirmPasswordHint"></div>
+                        </div>
+
+                        <!-- Butonlar -->
+                        <div class="pwd-actions">
+                            <button type="button" class="pwd-btn secondary" onclick="resetPasswordForm()">
+                                🔄 Temizle
+                            </button>
+                            <button type="submit" class="pwd-btn primary" id="changePasswordBtn">
+                                ✓ Şifreyi Değiştir
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Gelen Kutusu Bölümü -->
+            <div id="gelenKutusuSection" class="inbox-section" style="display: none;">
+                <div class="inbox-container">
+                    <!-- Header -->
+                    <div class="inbox-header">
+                        <div class="inbox-title">
+                            <span class="inbox-title-icon">📬</span>
+                            <span>Gelen Kutusu</span>
+                        </div>
+                        <div class="inbox-stats">
+                            <div class="inbox-badge unread" id="inboxUnreadBadge">
+                                <span>🔔</span>
+                                <span id="inboxUnreadCount">0</span> Okunmamış
+                            </div>
+                            <button class="inbox-refresh-btn" onclick="refreshInbox()">
+                                🔄 Yenile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Menü -->
+                    <div class="inbox-tabs">
+                        <div class="inbox-tab active" data-tab="messages" onclick="switchInboxTab('messages')">
+                            <span class="inbox-tab-icon">📥</span>
+                            <span>Gelen Mesajlar</span>
+                        </div>
+                        <div class="inbox-tab" data-tab="compose" onclick="switchInboxTab('compose')">
+                            <span class="inbox-tab-icon">✉️</span>
+                            <span>Yeni Mesaj</span>
+                        </div>
+                    </div>
+
+                    <!-- İçerik -->
+                    <div class="inbox-content">
+                        <!-- Mesaj Listesi -->
+                        <div id="inboxMessageList" class="inbox-message-list">
+                            <!-- Mesajlar JavaScript ile doldurulacak -->
+                        </div>
+
+                        <!-- Mesaj Detay -->
+                        <div id="inboxDetail" class="inbox-detail">
+                            <div class="inbox-detail-header">
+                                <div class="inbox-detail-info">
+                                    <div class="inbox-detail-subject" id="detailSubject"></div>
+                                    <div class="inbox-detail-meta">
+                                        <span id="detailSender">Gönderen: Admin</span>
+                                        <span id="detailDate">Tarih: --</span>
+                                    </div>
+                                </div>
+                                <button class="inbox-detail-close" onclick="closeMessageDetail()">✕</button>
+                            </div>
+                            <div class="inbox-detail-body" id="detailBody"></div>
+                            <div class="inbox-detail-actions">
+                                <button class="inbox-reply-btn" onclick="replyToMessage()">
+                                    💬 Yanıtla
+                                </button>
+                                <button class="inbox-delete-btn" onclick="deleteCurrentMessage()">
+                                    🗑️ Sil
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Yeni Mesaj Formu -->
+                        <div id="inboxCompose" class="inbox-compose">
+                            <div class="inbox-compose-title">
+                                <span>✉️</span>
+                                <span>Yeni Mesaj Gönder</span>
+                            </div>
+                            <form id="composeForm" onsubmit="return sendMessage(event)">
+                                <div class="inbox-form-group">
+                                    <label class="inbox-form-label">Alıcı</label>
+                                    <input type="text" class="inbox-form-input" value="Admin" disabled>
+                                </div>
+                                <div class="inbox-form-group">
+                                    <label class="inbox-form-label">Konu *</label>
+                                    <input type="text" id="composeSubject" class="inbox-form-input" 
+                                           placeholder="Mesaj konusu..." required>
+                                </div>
+                                <div class="inbox-form-group">
+                                    <label class="inbox-form-label">Mesaj *</label>
+                                    <textarea id="composeBody" class="inbox-form-textarea" 
+                                              placeholder="Mesajınızı buraya yazın..." required></textarea>
+                                </div>
+                                <div class="inbox-form-actions">
+                                    <button type="button" class="inbox-cancel-btn" onclick="cancelCompose()">
+                                        İptal
+                                    </button>
+                                    <button type="submit" class="inbox-send-btn">
+                                        📤 Gönder
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rapor Detay Bölümü -->
+            <div id="raporDetaySection" class="rapor-section" style="display: none;">
+                <div class="rapor-container">
+                    <!-- Başlık ve Filtreler -->
+                    <div class="rapor-header">
+                        <h2 class="rapor-title">📊 Rapor Detay - İstatistik Merkezi</h2>
+                        <div class="rapor-export-btns">
+                            <button class="rapor-btn export" onclick="exportRaporPDF()">📄 PDF</button>
+                            <button class="rapor-btn export" onclick="exportRaporExcel()">📊 Excel</button>
+                            <button class="rapor-btn refresh" onclick="refreshRaporData()">🔄 Yenile</button>
+                        </div>
+                    </div>
+
+                    <!-- Gelişmiş Filtreler -->
+                    <div class="rapor-filters">
+                        <div class="filter-card">
+                            <div class="filter-card-title">📅 Tarih Aralığı</div>
+                            <div class="filter-row-inline">
+                                <input type="date" id="raporStartDate" class="rapor-input">
+                                <span class="filter-sep">-</span>
+                                <input type="date" id="raporEndDate" class="rapor-input">
+                            </div>
+                            <div class="filter-quick-btns">
+                                <button class="quick-btn" onclick="setRaporDateRange('today')">Bugün</button>
+                                <button class="quick-btn" onclick="setRaporDateRange('week')">Bu Hafta</button>
+                                <button class="quick-btn" onclick="setRaporDateRange('month')">Bu Ay</button>
+                                <button class="quick-btn" onclick="setRaporDateRange('all')">Tümü</button>
+                            </div>
+                        </div>
+                        <div class="filter-card">
+                            <div class="filter-card-title">👤 Kullanıcı/Bayi</div>
+                            <select id="raporUserFilter" class="rapor-select">
+                                <option value="">Tüm Kullanıcılar</option>
+                            </select>
+                            <select id="raporBayiFilter" class="rapor-select">
+                                <option value="">Tüm Bayiler</option>
+                            </select>
+                        </div>
+                        <div class="filter-card">
+                            <div class="filter-card-title">📋 Kupon Durumu</div>
+                            <div class="filter-checkboxes">
+                                <label><input type="checkbox" id="filterKazanan" checked> 🟢 Kazanan</label>
+                                <label><input type="checkbox" id="filterKaybeden" checked> 🔴 Kaybeden</label>
+                                <label><input type="checkbox" id="filterDevam" checked> 🟡 Devam Eden</label>
+                                <label><input type="checkbox" id="filterIptal" checked> ⚫ İptal</label>
+                            </div>
+                        </div>
+                        <div class="filter-card">
+                            <div class="filter-card-title">🎯 Bahis Tipi</div>
+                            <div class="filter-checkboxes">
+                                <label><input type="checkbox" id="filterNormal" checked> Normal</label>
+                                <label><input type="checkbox" id="filterCanli" checked> Canlı</label>
+                                <label><input type="checkbox" id="filterKombine" checked> Kombine</label>
+                            </div>
+                        </div>
+                        <div class="filter-card">
+                            <div class="filter-card-title">🔢 Sıralama</div>
+                            <select id="raporSortBy" class="rapor-select">
+                                <option value="tarih-desc">Tarih (Yeni → Eski)</option>
+                                <option value="tarih-asc">Tarih (Eski → Yeni)</option>
+                                <option value="yatirilan-desc">Yatırılan (Yüksek → Düşük)</option>
+                                <option value="yatirilan-asc">Yatırılan (Düşük → Yüksek)</option>
+                                <option value="kazanc-desc">Kazanç (Yüksek → Düşük)</option>
+                                <option value="oran-desc">Oran (Yüksek → Düşük)</option>
+                            </select>
+                            <button class="rapor-btn apply" onclick="applyRaporFilters()">🔍 Filtrele</button>
+                        </div>
+                    </div>
+
+                    <!-- Özet Kartları -->
+                    <div class="rapor-summary-cards">
+                        <div class="summary-card total">
+                            <div class="summary-icon">📋</div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="raporTotalKupon">0</div>
+                                <div class="summary-label">Toplam Kupon</div>
+                            </div>
+                        </div>
+                        <div class="summary-card investment">
+                            <div class="summary-icon">💰</div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="raporTotalYatirilan">0 ₺</div>
+                                <div class="summary-label">Toplam Yatırım</div>
+                            </div>
+                        </div>
+                        <div class="summary-card profit">
+                            <div class="summary-icon">📈</div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="raporTotalKazanc">0 ₺</div>
+                                <div class="summary-label">Toplam Kazanç</div>
+                            </div>
+                        </div>
+                        <div class="summary-card net">
+                            <div class="summary-icon">💵</div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="raporNetKar">0 ₺</div>
+                                <div class="summary-label">Net Kar/Zarar</div>
+                            </div>
+                        </div>
+                        <div class="summary-card rate">
+                            <div class="summary-icon">🎯</div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="raporBasariOrani">0%</div>
+                                <div class="summary-label">Başarı Oranı</div>
+                            </div>
+                        </div>
+                        <div class="summary-card avg">
+                            <div class="summary-icon">📊</div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="raporOrtOran">0.00</div>
+                                <div class="summary-label">Ort. Oran</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grafik ve Dağılım Bölümü -->
+                    <div class="rapor-charts-row">
+                        <!-- Kupon Durumu Dağılımı -->
+                        <div class="chart-card">
+                            <div class="chart-title">📊 Kupon Durumu Dağılımı</div>
+                            <div class="chart-content">
+                                <div class="pie-chart" id="durumPieChart">
+                                    <div class="pie-segment kazanan" id="pieKazanan"></div>
+                                    <div class="pie-segment kaybeden" id="pieKaybeden"></div>
+                                    <div class="pie-segment devam" id="pieDevam"></div>
+                                    <div class="pie-segment iptal" id="pieIptal"></div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item"><span class="dot kazanan"></span> Kazanan: <strong id="legendKazanan">0</strong></div>
+                                    <div class="legend-item"><span class="dot kaybeden"></span> Kaybeden: <strong id="legendKaybeden">0</strong></div>
+                                    <div class="legend-item"><span class="dot devam"></span> Devam: <strong id="legendDevam">0</strong></div>
+                                    <div class="legend-item"><span class="dot iptal"></span> İptal: <strong id="legendIptal">0</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bahis Tipi Analizi -->
+                        <div class="chart-card">
+                            <div class="chart-title">🎯 Bahis Tipi Analizi</div>
+                            <div class="chart-content">
+                                <div class="bar-chart" id="tipBarChart">
+                                    <div class="bar-group" id="barNormal">
+                                        <div class="bar-label">Normal</div>
+                                        <div class="bar-container">
+                                            <div class="bar-fill" id="barFillNormal"></div>
+                                        </div>
+                                        <div class="bar-value" id="barValueNormal">0</div>
+                                    </div>
+                                    <div class="bar-group" id="barCanli">
+                                        <div class="bar-label">Canlı</div>
+                                        <div class="bar-container">
+                                            <div class="bar-fill canli" id="barFillCanli"></div>
+                                        </div>
+                                        <div class="bar-value" id="barValueCanli">0</div>
+                                    </div>
+                                    <div class="bar-group" id="barKombine">
+                                        <div class="bar-label">Kombine</div>
+                                        <div class="bar-container">
+                                            <div class="bar-fill kombine" id="barFillKombine"></div>
+                                        </div>
+                                        <div class="bar-value" id="barValueKombine">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Günlük Trend -->
+                        <div class="chart-card wide">
+                            <div class="chart-title">📈 Son 7 Günlük Trend</div>
+                            <div class="chart-content">
+                                <div class="trend-chart" id="trendChart">
+                                    <!-- JavaScript ile doldurulacak -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detaylı İstatistik Tabloları -->
+                    <div class="rapor-tables-row">
+                        <!-- Kullanıcı Bazlı İstatistik -->
+                        <div class="table-card">
+                            <div class="table-title">👤 Kullanıcı Bazlı İstatistik</div>
+                            <table class="rapor-table">
+                                <thead>
+                                    <tr>
+                                        <th>Kullanıcı</th>
+                                        <th>Kupon</th>
+                                        <th>Yatırım</th>
+                                        <th>Kazanç</th>
+                                        <th>Net</th>
+                                        <th>Başarı %</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="raporUserTable">
+                                    <!-- JavaScript ile doldurulacak -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Bayi Bazlı İstatistik -->
+                        <div class="table-card">
+                            <div class="table-title">🏪 Bayi Bazlı İstatistik</div>
+                            <table class="rapor-table">
+                                <thead>
+                                    <tr>
+                                        <th>Bayi</th>
+                                        <th>Kupon</th>
+                                        <th>Yatırım</th>
+                                        <th>Kazanç</th>
+                                        <th>Net</th>
+                                        <th>Başarı %</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="raporBayiTable">
+                                    <!-- JavaScript ile doldurulacak -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- En İyi/En Kötü Performans -->
+                    <div class="rapor-performance-row">
+                        <div class="perf-card best">
+                            <div class="perf-title">🏆 En Yüksek Kazanç</div>
+                            <div class="perf-content" id="bestWinContent">-</div>
+                        </div>
+                        <div class="perf-card best">
+                            <div class="perf-title">📈 En Yüksek Oran</div>
+                            <div class="perf-content" id="bestOranContent">-</div>
+                        </div>
+                        <div class="perf-card info">
+                            <div class="perf-title">📊 En Çok Maç</div>
+                            <div class="perf-content" id="mostMatchContent">-</div>
+                        </div>
+                        <div class="perf-card info">
+                            <div class="perf-title">💰 En Yüksek Yatırım</div>
+                            <div class="perf-content" id="highestBetContent">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Detaylı Kupon Listesi -->
+                    <div class="rapor-detail-table">
+                        <div class="table-header">
+                            <div class="table-title">📋 Filtrelenmiş Kupon Listesi</div>
+                            <div class="table-info">Toplam: <span id="filteredCount">0</span> kupon</div>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="rapor-table full">
+                                <thead>
+                                    <tr>
+                                        <th>Kod</th>
+                                        <th>Web ID</th>
+                                        <th>Tarih</th>
+                                        <th>Kullanıcı</th>
+                                        <th>Bayi</th>
+                                        <th>Tip</th>
+                                        <th>Maç</th>
+                                        <th>Yatırılan</th>
+                                        <th>Oran</th>
+                                        <th>Kazanç</th>
+                                        <th>Durum</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="raporDetailTable">
+                                    <!-- JavaScript ile doldurulacak -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Sayfalama -->
+                        <div class="table-pagination">
+                            <button class="page-btn" onclick="raporPrevPage()">◀ Önceki</button>
+                            <span class="page-info">Sayfa <span id="raporCurrentPage">1</span> / <span id="raporTotalPages">1</span></span>
+                            <button class="page-btn" onclick="raporNextPage()">Sonraki ▶</button>
+                            <select id="raporPageSize" class="page-size" onchange="changeRaporPageSize()">
+                                <option value="10">10</option>
+                                <option value="25" selected>25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rapor Detay Günlük Bölümü -->
+            <div id="raporDetayGunlukSection" class="rdg-section" style="display: none;">
+                <div class="rdg-container">
+                    <!-- Header -->
+                    <div class="rdg-header">
+                        <div class="rdg-title">
+                            <span class="rdg-title-icon">📊</span>
+                            <span>Günlük Rapor</span>
+                        </div>
+                        
+                        <!-- Tarih Navigasyonu -->
+                        <div class="rdg-date-nav">
+                            <button class="rdg-date-btn" onclick="rdgPrevDay()" title="Önceki Gün">◀</button>
+                            <input type="date" id="rdgDatePicker" class="rdg-date-input" onchange="rdgChangeDate()">
+                            <span class="rdg-current-date" id="rdgCurrentDate">14 Şubat 2026, Cumartesi</span>
+                            <button class="rdg-date-btn" onclick="rdgNextDay()" id="rdgNextBtn" title="Sonraki Gün">▶</button>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div class="rdg-live-indicator">
+                                <div class="rdg-live-dot"></div>
+                                <span>Canlı Güncelleme</span>
+                            </div>
+                            <button class="rdg-refresh-btn" onclick="refreshRDG()">
+                                🔄 Yenile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Özet Kartları -->
+                    <div class="rdg-summary-cards">
+                        <div class="rdg-card deposited">
+                            <div class="rdg-card-icon">💰</div>
+                            <div class="rdg-card-value" id="rdgTotalDeposited">₺0</div>
+                            <div class="rdg-card-label">Toplam Yatırılan</div>
+                            <div class="rdg-card-change up" id="rdgDepositChange">↑ %12 dünden</div>
+                        </div>
+                        <div class="rdg-card won">
+                            <div class="rdg-card-icon">✅</div>
+                            <div class="rdg-card-value" id="rdgWonCount">0</div>
+                            <div class="rdg-card-label">Kazanan Kupon</div>
+                        </div>
+                        <div class="rdg-card lost">
+                            <div class="rdg-card-icon">❌</div>
+                            <div class="rdg-card-value" id="rdgLostCount">0</div>
+                            <div class="rdg-card-label">Kaybeden Kupon</div>
+                        </div>
+                        <div class="rdg-card active">
+                            <div class="rdg-card-icon">⏳</div>
+                            <div class="rdg-card-value" id="rdgActiveCount">0</div>
+                            <div class="rdg-card-label">Devam Eden</div>
+                        </div>
+                        <div class="rdg-card profit">
+                            <div class="rdg-card-icon">📈</div>
+                            <div class="rdg-card-value" id="rdgNetProfit">₺0</div>
+                            <div class="rdg-card-label">Net Kâr/Zarar</div>
+                        </div>
+                    </div>
+
+                    <!-- Saatlik Grafik -->
+                    <div class="rdg-chart-section">
+                        <div class="rdg-section-title">
+                            <span>📈</span>
+                            <span>Saatlik İşlem Yoğunluğu</span>
+                        </div>
+                        <div class="rdg-hourly-chart" id="rdgHourlyChart">
+                            <!-- JavaScript ile doldurulacak -->
+                        </div>
+                        <div class="rdg-chart-labels">
+                            <span class="rdg-chart-label">00:00</span>
+                            <span class="rdg-chart-label">04:00</span>
+                            <span class="rdg-chart-label">08:00</span>
+                            <span class="rdg-chart-label">12:00</span>
+                            <span class="rdg-chart-label">16:00</span>
+                            <span class="rdg-chart-label">20:00</span>
+                            <span class="rdg-chart-label">23:59</span>
+                        </div>
+                    </div>
+
+                    <!-- Günün En'leri -->
+                    <div class="rdg-highlights">
+                        <div class="rdg-highlight-card">
+                            <div class="rdg-highlight-title">
+                                <span>🏆</span> En Yüksek Kazanç
+                            </div>
+                            <div class="rdg-highlight-content">
+                                <div class="rdg-highlight-icon">💰</div>
+                                <div class="rdg-highlight-info">
+                                    <div class="rdg-highlight-value" id="rdgTopWinAmount">₺0</div>
+                                    <div class="rdg-highlight-desc" id="rdgTopWinUser">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="rdg-highlight-card">
+                            <div class="rdg-highlight-title">
+                                <span>⚽</span> En Çok Oynanan Maç
+                            </div>
+                            <div class="rdg-highlight-content">
+                                <div class="rdg-highlight-icon green">🏟️</div>
+                                <div class="rdg-highlight-info">
+                                    <div class="rdg-highlight-value" id="rdgTopMatch">-</div>
+                                    <div class="rdg-highlight-desc" id="rdgTopMatchCount">0 kupon</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="rdg-highlight-card">
+                            <div class="rdg-highlight-title">
+                                <span>🎯</span> En Popüler Bahis Tipi
+                            </div>
+                            <div class="rdg-highlight-content">
+                                <div class="rdg-highlight-icon blue">📊</div>
+                                <div class="rdg-highlight-info">
+                                    <div class="rdg-highlight-value" id="rdgTopBetType">-</div>
+                                    <div class="rdg-highlight-desc" id="rdgTopBetTypeCount">0 kez</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="rdg-highlight-card">
+                            <div class="rdg-highlight-title">
+                                <span>👤</span> En Aktif Kullanıcı
+                            </div>
+                            <div class="rdg-highlight-content">
+                                <div class="rdg-highlight-icon purple">🌟</div>
+                                <div class="rdg-highlight-info">
+                                    <div class="rdg-highlight-value" id="rdgTopUser">-</div>
+                                    <div class="rdg-highlight-desc" id="rdgTopUserCount">0 kupon</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Günlük İşlem Listesi -->
+                    <div class="rdg-transactions">
+                        <div class="rdg-section-title">
+                            <span>📋</span>
+                            <span>Günlük İşlem Listesi</span>
+                        </div>
+                        <div class="rdg-table-container">
+                            <table class="rdg-table">
+                                <thead>
+                                    <tr>
+                                        <th>Saat</th>
+                                        <th>Kupon No</th>
+                                        <th>Kullanıcı</th>
+                                        <th>Maç</th>
+                                        <th>Bahis Tipi</th>
+                                        <th class="right">Yatırılan</th>
+                                        <th class="center">Oran</th>
+                                        <th class="right">Kazanç</th>
+                                        <th class="center">Durum</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rdgTransactionTable">
+                                    <!-- JavaScript ile doldurulacak -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Kâr/Zarar Özet -->
+                    <div class="rdg-profit-bar">
+                        <div class="rdg-profit-item">
+                            <div class="rdg-profit-label">Toplam Yatırılan</div>
+                            <div class="rdg-profit-value" id="rdgBarDeposited">₺0</div>
+                        </div>
+                        <div class="rdg-profit-item">
+                            <div class="rdg-profit-label">Toplam Ödenen</div>
+                            <div class="rdg-profit-value positive" id="rdgBarPaid">₺0</div>
+                        </div>
+                        <div class="rdg-profit-item rdg-profit-main">
+                            <div class="rdg-profit-label">Net Kâr/Zarar</div>
+                            <div class="rdg-profit-value" id="rdgBarNet">₺0</div>
+                        </div>
+                        <div class="rdg-profit-item">
+                            <div class="rdg-profit-label">Başarı Oranı</div>
+                            <div class="rdg-profit-value" id="rdgBarSuccessRate">%0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bayi Çöp Kutusu Section -->
+            <div id="bayiCopKutusuSection" class="bck-section" style="display: none;">
+                <div class="bck-container">
+                    <!-- Header -->
+                    <div class="bck-header">
+                        <div class="bck-title">
+                            <span class="bck-title-icon">🗑️</span>
+                            <span>Bayi Çöp Kutusu</span>
+                        </div>
+                        <div class="bck-auto-delete-warning">
+                            <span>⚠️</span>
+                            <span>30 gün sonra otomatik kalıcı silme aktif</span>
+                        </div>
+                    </div>
+
+                    <!-- Özet Kartları -->
+                    <div class="bck-summary-cards">
+                        <div class="bck-card total">
+                            <div class="bck-card-icon">🗑️</div>
+                            <div class="bck-card-value" id="bckTotalDeleted">0</div>
+                            <div class="bck-card-label">Toplam Silinen</div>
+                        </div>
+                        <div class="bck-card month">
+                            <div class="bck-card-icon">📅</div>
+                            <div class="bck-card-value" id="bckMonthDeleted">0</div>
+                            <div class="bck-card-label">Bu Ay Silinen</div>
+                        </div>
+                        <div class="bck-card auto">
+                            <div class="bck-card-icon">⏰</div>
+                            <div class="bck-card-value" id="bckAutoDeleted">0</div>
+                            <div class="bck-card-label">Otomatik Silinen</div>
+                        </div>
+                        <div class="bck-card restored">
+                            <div class="bck-card-icon">♻️</div>
+                            <div class="bck-card-value" id="bckRestored">0</div>
+                            <div class="bck-card-label">Geri Yüklenen</div>
+                        </div>
+                    </div>
+
+                    <!-- Filtreler -->
+                    <div class="bck-filters">
+                        <div class="bck-filter-group">
+                            <label class="bck-filter-label">Bayi Ara</label>
+                            <input type="text" class="bck-filter-input" id="bckSearchInput" placeholder="İsim, ID veya telefon...">
+                        </div>
+                        <div class="bck-filter-group">
+                            <label class="bck-filter-label">Başlangıç Tarihi</label>
+                            <input type="date" class="bck-filter-input" id="bckStartDate">
+                        </div>
+                        <div class="bck-filter-group">
+                            <label class="bck-filter-label">Bitiş Tarihi</label>
+                            <input type="date" class="bck-filter-input" id="bckEndDate">
+                        </div>
+                        <div class="bck-filter-group">
+                            <label class="bck-filter-label">Silinme Sebebi</label>
+                            <select class="bck-filter-select" id="bckReasonFilter">
+                                <option value="">Tümü</option>
+                                <option value="manual">Manuel Silme</option>
+                                <option value="auto">Otomatik (İnaktif)</option>
+                                <option value="violation">İhlal</option>
+                            </select>
+                        </div>
+                        <div class="bck-filter-group">
+                            <label class="bck-filter-label">Bölge</label>
+                            <select class="bck-filter-select" id="bckRegionFilter">
+                                <option value="">Tüm Bölgeler</option>
+                                <option value="marmara">Marmara</option>
+                                <option value="ege">Ege</option>
+                                <option value="akdeniz">Akdeniz</option>
+                                <option value="ic-anadolu">İç Anadolu</option>
+                                <option value="karadeniz">Karadeniz</option>
+                                <option value="dogu">Doğu Anadolu</option>
+                                <option value="guneydogu">Güneydoğu</option>
+                            </select>
+                        </div>
+                        <button class="bck-search-btn" onclick="bckApplyFilters()">🔍 Filtrele</button>
+                    </div>
+
+                    <!-- Tablo -->
+                    <div class="bck-table-container">
+                        <div class="bck-table-header">
+                            <div class="bck-table-title">
+                                <span>📋</span>
+                                <span>Silinen Bayiler</span>
+                                <span id="bckTableCount" style="color: #888; font-weight: 400;">(0 kayıt)</span>
+                            </div>
+                            <div class="bck-table-actions">
+                                <button class="bck-bulk-action restore" onclick="bckBulkRestore()">♻️ Seçilenleri Geri Yükle</button>
+                                <button class="bck-bulk-action" onclick="bckBulkDelete()">❌ Seçilenleri Kalıcı Sil</button>
+                            </div>
+                        </div>
+                        <table class="bck-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;"><input type="checkbox" class="bck-checkbox" id="bckSelectAll" onchange="bckToggleAll()"></th>
+                                    <th>Bayi Bilgileri</th>
+                                    <th>İletişim</th>
+                                    <th>Silme Tarihi</th>
+                                    <th>Silen Admin</th>
+                                    <th class="center">Sebep</th>
+                                    <th>Son İşlem Hacmi</th>
+                                    <th class="center">İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bckTableBody">
+                                <!-- JavaScript ile doldurulacak -->
+                            </tbody>
+                        </table>
+                        
+                        <!-- Empty State -->
+                        <div class="bck-empty-state" id="bckEmptyState" style="display: none;">
+                            <div class="bck-empty-icon">🗑️</div>
+                            <div class="bck-empty-text">Çöp kutusunda bayi bulunmuyor</div>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="bck-pagination" id="bckPagination">
+                            <div class="bck-pagination-info" id="bckPaginationInfo">1-10 / 0 kayıt gösteriliyor</div>
+                            <div class="bck-pagination-buttons" id="bckPaginationButtons">
+                                <!-- JavaScript ile doldurulacak -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bayi Çöp Kutusu - Detay Modal -->
+            <div class="bck-modal-overlay" id="bckDetailModal">
+                <div class="bck-modal">
+                    <div class="bck-modal-header">
+                        <div class="bck-modal-title">
+                            <span>👤</span>
+                            <span>Bayi Detayı</span>
+                        </div>
+                        <button class="bck-modal-close" onclick="bckCloseDetailModal()">×</button>
+                    </div>
+                    <div class="bck-modal-body">
+                        <div class="bck-detail-section">
+                            <div class="bck-detail-title">
+                                <span>📋</span> Temel Bilgiler
+                            </div>
+                            <div class="bck-detail-grid">
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">Bayi ID</div>
+                                    <div class="bck-detail-value" id="bckDetailId">-</div>
+                                </div>
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">Bayi Adı</div>
+                                    <div class="bck-detail-value" id="bckDetailName">-</div>
+                                </div>
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">Telefon</div>
+                                    <div class="bck-detail-value" id="bckDetailPhone">-</div>
+                                </div>
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">E-posta</div>
+                                    <div class="bck-detail-value" id="bckDetailEmail">-</div>
+                                </div>
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">Bölge</div>
+                                    <div class="bck-detail-value" id="bckDetailRegion">-</div>
+                                </div>
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">Kayıt Tarihi</div>
+                                    <div class="bck-detail-value" id="bckDetailRegDate">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bck-detail-section">
+                            <div class="bck-detail-title">
+                                <span>📊</span> İşlem Özeti
+                            </div>
+                            <div class="bck-detail-grid">
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">Toplam İşlem Hacmi</div>
+                                    <div class="bck-detail-value highlight" id="bckDetailVolume">₺0</div>
+                                </div>
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">İşlem Sayısı</div>
+                                    <div class="bck-detail-value" id="bckDetailTxCount">0</div>
+                                </div>
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">Alt Bayi Sayısı</div>
+                                    <div class="bck-detail-value" id="bckDetailSubDealers">0</div>
+                                </div>
+                                <div class="bck-detail-item">
+                                    <div class="bck-detail-label">Kayıtlı Üye</div>
+                                    <div class="bck-detail-value" id="bckDetailMembers">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bck-detail-section">
+                            <div class="bck-delete-reason">
+                                <div class="bck-delete-reason-title">
+                                    <span>⚠️</span> Silinme Bilgileri
+                                </div>
+                                <div class="bck-detail-grid" style="margin-bottom: 12px;">
+                                    <div class="bck-detail-item">
+                                        <div class="bck-detail-label">Silme Tarihi</div>
+                                        <div class="bck-detail-value" id="bckDetailDeleteDate">-</div>
+                                    </div>
+                                    <div class="bck-detail-item">
+                                        <div class="bck-detail-label">Silen Admin</div>
+                                        <div class="bck-detail-value" id="bckDetailDeletedBy">-</div>
+                                    </div>
+                                </div>
+                                <div class="bck-delete-reason-text" id="bckDetailReason">-</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bck-modal-footer">
+                        <button class="bck-modal-btn cancel" onclick="bckCloseDetailModal()">Kapat</button>
+                        <button class="bck-modal-btn restore" onclick="bckRestoreFromModal()">♻️ Geri Yükle</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bayi Çöp Kutusu - Onay Modal -->
+            <div class="bck-modal-overlay bck-confirm-modal" id="bckConfirmModal">
+                <div class="bck-modal">
+                    <div class="bck-modal-body" style="padding: 40px;">
+                        <div class="bck-confirm-icon" id="bckConfirmIcon">⚠️</div>
+                        <div class="bck-confirm-title" id="bckConfirmTitle">Emin misiniz?</div>
+                        <div class="bck-confirm-text" id="bckConfirmText">Bu işlem geri alınamaz.</div>
+                        <div class="bck-confirm-warning" id="bckConfirmWarning" style="display: none;">
+                            Bu işlem kalıcıdır ve geri alınamaz!
+                        </div>
+                        <div class="bck-confirm-buttons">
+                            <button class="bck-modal-btn cancel" onclick="bckCloseConfirmModal()">İptal</button>
+                            <button class="bck-modal-btn delete" id="bckConfirmBtn" onclick="bckConfirmAction()">Onayla</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hesabım Section -->
+            <div id="hesabimSection" class="acc-section" style="display: none;">
+                <div class="acc-container">
+                    <!-- Header -->
+                    <div class="acc-header">
+                        <div class="acc-title">
+                            <span class="acc-title-icon">👤</span>
+                            <span>Hesabım</span>
+                        </div>
+                        <div class="acc-last-login">
+                            <span>✅</span>
+                            <span>Son giriş: <span id="accLastLogin">-</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Ana Grid -->
+                    <div class="acc-grid">
+                        <!-- Sol - Profil Kartı -->
+                        <div class="acc-profile-card">
+                            <div class="acc-avatar-container">
+                                <div class="acc-avatar" id="accAvatar">👤</div>
+                                <div class="acc-avatar-badge">✓</div>
+                            </div>
+                            <div class="acc-user-name" id="accUserName">Admin User</div>
+                            <div class="acc-user-role">
+                                <span>👑</span>
+                                <span id="accUserRole">Süper Admin</span>
+                            </div>
+                            <div class="acc-user-id">ID: <span id="accUserId">USR-10001</span></div>
+                            
+                            <div class="acc-profile-stats">
+                                <div class="acc-profile-stat">
+                                    <div class="acc-profile-stat-value" id="accTotalBets">0</div>
+                                    <div class="acc-profile-stat-label">Toplam Bahis</div>
+                                </div>
+                                <div class="acc-profile-stat">
+                                    <div class="acc-profile-stat-value positive" id="accWinRate">%0</div>
+                                    <div class="acc-profile-stat-label">Kazanma Oranı</div>
+                                </div>
+                                <div class="acc-profile-stat">
+                                    <div class="acc-profile-stat-value" id="accMemberDays">0</div>
+                                    <div class="acc-profile-stat-label">Üyelik (Gün)</div>
+                                </div>
+                                <div class="acc-profile-stat">
+                                    <div class="acc-profile-stat-value positive" id="accTotalProfit">₺0</div>
+                                    <div class="acc-profile-stat-label">Net Kazanç</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sağ Bölüm -->
+                        <div class="acc-right">
+                            <!-- Özet Kartları -->
+                            <div class="acc-summary-cards">
+                                <div class="acc-card">
+                                    <div class="acc-card-header">
+                                        <div class="acc-card-icon blue">💰</div>
+                                        <div class="acc-card-trend up">
+                                            <span>↑</span>
+                                            <span>12%</span>
+                                        </div>
+                                    </div>
+                                    <div class="acc-card-value" id="accBalance">₺0</div>
+                                    <div class="acc-card-label">Mevcut Bakiye</div>
+                                </div>
+                                <div class="acc-card">
+                                    <div class="acc-card-header">
+                                        <div class="acc-card-icon green">📈</div>
+                                        <div class="acc-card-trend up">
+                                            <span>↑</span>
+                                            <span>8%</span>
+                                        </div>
+                                    </div>
+                                    <div class="acc-card-value" id="accTotalDeposit">₺0</div>
+                                    <div class="acc-card-label">Toplam Yatırım</div>
+                                </div>
+                                <div class="acc-card">
+                                    <div class="acc-card-header">
+                                        <div class="acc-card-icon yellow">🎯</div>
+                                        <div class="acc-card-trend up">
+                                            <span>↑</span>
+                                            <span>5%</span>
+                                        </div>
+                                    </div>
+                                    <div class="acc-card-value" id="accTotalWin">₺0</div>
+                                    <div class="acc-card-label">Toplam Kazanç</div>
+                                </div>
+                                <div class="acc-card">
+                                    <div class="acc-card-header">
+                                        <div class="acc-card-icon purple">📊</div>
+                                        <div class="acc-card-trend down">
+                                            <span>↓</span>
+                                            <span>3%</span>
+                                        </div>
+                                    </div>
+                                    <div class="acc-card-value" id="accActiveCoupons">0</div>
+                                    <div class="acc-card-label">Aktif Kupon</div>
+                                </div>
+                            </div>
+
+                            <!-- Hızlı Eylemler -->
+                            <div class="acc-quick-actions">
+                                <div class="acc-section-title">
+                                    <span>⚡</span>
+                                    <span>Hızlı Eylemler</span>
+                                </div>
+                                <div class="acc-actions-grid">
+                                    <div class="acc-action-btn" onclick="accQuickAction('deposit')">
+                                        <div class="acc-action-icon">💳</div>
+                                        <span>Para Yatır</span>
+                                    </div>
+                                    <div class="acc-action-btn" onclick="accQuickAction('withdraw')">
+                                        <div class="acc-action-icon">🏧</div>
+                                        <span>Para Çek</span>
+                                    </div>
+                                    <div class="acc-action-btn" onclick="accQuickAction('history')">
+                                        <div class="acc-action-icon">📋</div>
+                                        <span>Hesap Geçmişi</span>
+                                    </div>
+                                    <div class="acc-action-btn" onclick="accQuickAction('password')">
+                                        <div class="acc-action-icon">🔐</div>
+                                        <span>Şifre Değiştir</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alt Grid -->
+                            <div class="acc-bottom-grid">
+                                <!-- Son Aktiviteler -->
+                                <div class="acc-activity">
+                                    <div class="acc-section-title">
+                                        <span>📊</span>
+                                        <span>Son Aktiviteler</span>
+                                    </div>
+                                    <div class="acc-activity-list" id="accActivityList">
+                                        <!-- JavaScript ile doldurulacak -->
+                                    </div>
+                                </div>
+
+                                <!-- Güvenlik -->
+                                <div class="acc-security">
+                                    <div class="acc-section-title">
+                                        <span>🔒</span>
+                                        <span>Güvenlik Durumu</span>
+                                    </div>
+                                    <div class="acc-security-list">
+                                        <div class="acc-security-item">
+                                            <div class="acc-security-left">
+                                                <div class="acc-security-icon">🔐</div>
+                                                <div class="acc-security-info">
+                                                    <div class="acc-security-title">Şifre Güvenliği</div>
+                                                    <div class="acc-security-desc">Son değişiklik: 15 gün önce</div>
+                                                </div>
+                                            </div>
+                                            <div class="acc-security-status active">
+                                                <span>●</span> Güçlü
+                                            </div>
+                                        </div>
+                                        <div class="acc-security-item">
+                                            <div class="acc-security-left">
+                                                <div class="acc-security-icon">📱</div>
+                                                <div class="acc-security-info">
+                                                    <div class="acc-security-title">2FA Doğrulama</div>
+                                                    <div class="acc-security-desc">SMS doğrulama aktif</div>
+                                                </div>
+                                            </div>
+                                            <div class="acc-security-status active">
+                                                <span>●</span> Aktif
+                                            </div>
+                                        </div>
+                                        <div class="acc-security-item">
+                                            <div class="acc-security-left">
+                                                <div class="acc-security-icon">✉️</div>
+                                                <div class="acc-security-info">
+                                                    <div class="acc-security-title">E-posta Doğrulama</div>
+                                                    <div class="acc-security-desc">E-posta adresiniz doğrulandı</div>
+                                                </div>
+                                            </div>
+                                            <div class="acc-security-status active">
+                                                <span>●</span> Doğrulandı
+                                            </div>
+                                        </div>
+                                        <div class="acc-security-item">
+                                            <div class="acc-security-left">
+                                                <div class="acc-security-icon">🛡️</div>
+                                                <div class="acc-security-info">
+                                                    <div class="acc-security-title">Oturum Güvenliği</div>
+                                                    <div class="acc-security-desc">1 aktif oturum</div>
+                                                </div>
+                                            </div>
+                                            <div class="acc-security-status active">
+                                                <span>●</span> Güvenli
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hesap Bilgileri -->
+                    <div class="acc-info-section">
+                        <div class="acc-section-title">
+                            <span>📋</span>
+                            <span>Hesap Bilgileri</span>
+                        </div>
+                        <div class="acc-info-grid">
+                            <div class="acc-info-item">
+                                <div class="acc-info-label">Kullanıcı Adı</div>
+                                <div class="acc-info-value">
+                                    <span id="accInfoUsername">admin_user</span>
+                                    <button class="acc-info-copy" onclick="accCopyInfo('username')">📋</button>
+                                </div>
+                            </div>
+                            <div class="acc-info-item">
+                                <div class="acc-info-label">E-posta</div>
+                                <div class="acc-info-value">
+                                    <span id="accInfoEmail">admin@trust40.com</span>
+                                    <button class="acc-info-copy" onclick="accCopyInfo('email')">📋</button>
+                                </div>
+                            </div>
+                            <div class="acc-info-item">
+                                <div class="acc-info-label">Telefon</div>
+                                <div class="acc-info-value">
+                                    <span id="accInfoPhone">+90 532 XXX XX XX</span>
+                                    <button class="acc-info-copy" onclick="accCopyInfo('phone')">📋</button>
+                                </div>
+                            </div>
+                            <div class="acc-info-item">
+                                <div class="acc-info-label">Kayıt Tarihi</div>
+                                <div class="acc-info-value" id="accInfoRegDate">01.01.2024</div>
+                            </div>
+                            <div class="acc-info-item">
+                                <div class="acc-info-label">Hesap Durumu</div>
+                                <div class="acc-info-value">
+                                    <span style="color: #2ecc71;">● Aktif</span>
+                                </div>
+                            </div>
+                            <div class="acc-info-item">
+                                <div class="acc-info-label">Hesap Tipi</div>
+                                <div class="acc-info-value" id="accInfoType">Premium</div>
+                            </div>
+                        </div>
+
+                        <!-- Kullanıcı Ekleme Formu -->
+                        <div class="user-add-section">
+                            <div class="acc-section-title" style="margin-top:32px;">
+                                <span>👥</span>
+                                <span>Kullanıcı Ekle</span>
+                            </div>
+                            <form id="userAddForm" class="user-add-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="userName">Kullanıcı Adı <span style="color:red">*</span></label>
+                                        <input type="text" id="userName" name="userName" required placeholder="Kullanıcı adı" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="userPassword">Şifre <span style="color:red">*</span></label>
+                                        <input type="password" id="userPassword" name="userPassword" required placeholder="Şifre" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="userRole">Yetki <span style="color:red">*</span></label>
+                                        <select id="userRole" name="userRole" required class="form-control">
+                                            <option value="">Seçiniz</option>
+                                            <option value="Kullanıcı">Kullanıcı</option>
+                                            <option value="Yönetici">Yönetici</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="userPhone">Telefon</label>
+                                        <input type="text" id="userPhone" name="userPhone" placeholder="Telefon" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="userDealer">Bayi</label>
+                                        <input type="text" id="userDealer" name="userDealer" placeholder="Bayi" class="form-control">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="margin-top:12px;">Kullanıcı Ekle</button>
+                            </form>
+                        </div>
+
+                        <!-- Kullanıcılar Listesi -->
+                        <div class="user-list-section">
+                            <div class="acc-section-title" style="margin-top:32px;">
+                                <span>👥</span>
+                                <span>Kullanıcılar</span>
+                            </div>
+                            <div class="user-list-table-responsive">
+                                <table class="user-list-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Kullanıcı Adı</th>
+                                            <th>Yetki</th>
+                                            <th>Telefon</th>
+                                            <th>Bayi</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="userListBody">
+                                        <!-- JavaScript ile doldurulacak -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtreleme Alanı -->
+            <div class="filter-section" style="display: none;" id="filterSection">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <input type="text" class="filter-input" placeholder="Arama..." />
+                        <select class="filter-dropdown" id="dateFilter">
+                            <option value="">Tarih - Tüm Liste</option>
+                            <!-- Tarihler JavaScript ile dinamik oluşturulacak -->
+                        </select>
+                        <select class="filter-dropdown" id="timeFilter">
+                            <option value="">Saat - Hepsi</option>
+                            <option value="1hour">1 Saat Kalan</option>
+                            <option value="3hour">3 Saat Kalan</option>
+                            <option value="6hour">6 Saat Kalan</option>
+                            <option value="12hour">12 Saat Kalan</option>
+                        </select>
+                        <button class="filter-clear-btn">🗑</button>
+                        <div class="match-count">
+                            <span class="count-label">Toplam Maç Sayısı:</span>
+                            <span class="count-number" id="matchCount">1679</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-stats">
+                    <select class="league-filter" id="leagueFilter">
+                        <option value="">Tüm Ligler</option>
+                        <option value="Türkiye - Süper Lig">Türkiye - Süper Lig</option>
+                        <option value="Almanya - Bundesliga">Almanya - Bundesliga</option>
+                        <option value="İngiltere - Premier League">İngiltere - Premier League</option>
+                        <option value="İspanya - La Liga">İspanya - La Liga</option>
+                        <option value="İtalya - Serie A">İtalya - Serie A</option>
+                        <option value="Fransa - Ligue 1">Fransa - Ligue 1</option>
+                        <option value="Hollanda - Eredivisie">Hollanda - Eredivisie</option>
+                        <option value="Portekiz - Primeira Liga">Portekiz - Primeira Liga</option>
+                        <option value="Belçika - Pro League">Belçika - Pro League</option>
+                        <option value="İskoçya - Premiership">İskoçya - Premiership</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Maçlar Bölümü -->
+            <div class="matches-section" style="display: none;">
+                <div class="league-header">
+                    <h3>⚽ Futbol</h3>
+                    <div class="league-info">Toplam Maç Sayısı: <strong>1679</strong></div>
+                </div>
+
+                <div class="league-matches">
+                    <div class="league-title">Türkiye - Süper Lig</div>
+                    <div class="match-table">
+                        <div class="table-header">
+                            <span>Zaman</span>
+                            <span>Karşılaşma</span>
+                            <span>Mbs</span>
+                            <span>1</span>
+                            <span>X</span>
+                            <span>2</span>
+                            <span>Alt</span>
+                            <span>Üst</span>
+                        </div>
+                        
+                        <div class="match-row">
+                            <span>Paz 17:00</span>
+                            <span>Kayserispor</span>
+                            <span class="team-vs">KocaElispor</span>
+                            <span class="odds red" onclick="addBet('Kayserispor - KocaElispor', '1', 2.90)">2.90</span>
+                            <span class="odds" onclick="addBet('Kayserispor - KocaElispor', 'X', 3.20)">3.20</span>
+                            <span class="odds" onclick="addBet('Kayserispor - KocaElispor', '2', 2.60)">2.60</span>
+                            <span class="odds" onclick="addBet('Kayserispor - KocaElispor', 'Alt', 1.67)">1.67</span>
+                            <span class="odds" onclick="addBet('Kayserispor - KocaElispor', 'Üst', 2.20)">2.20</span>
+                            <span>1.40+</span>
+                        </div>
+                        
+                        <div class="match-row">
+                            <span>Paz 20:00</span>
+                            <span>Fenerbahçe</span>
+                            <span class="team-vs">Gençlerbirliği</span>
+                            <span class="odds red" onclick="addBet('Fenerbahçe - Gençlerbirliği', '1', 1.25)">1.25</span>
+                            <span class="odds" onclick="addBet('Fenerbahçe - Gençlerbirliği', 'X', 6.30)">6.30</span>
+                            <span class="odds">-</span>
+                            <span class="odds" onclick="addBet('Fenerbahçe - Gençlerbirliği', 'Alt', 2.65)">2.65</span>
+                            <span class="odds" onclick="addBet('Fenerbahçe - Gençlerbirliği', 'Üst', 1.48)">1.48</span>
+                            <span>1.27+</span>
+                        </div>
+                        
+                        <div class="match-row">
+                            <span>Paz 17:00</span>
+                            <span>Rizespor</span>
+                            <span class="team-vs">Kasımpaşa</span>
+                            <span class="odds red" onclick="addBet('Rizespor - Kasımpaşa', '1', 2.10)">2.10</span>
+                            <span class="odds" onclick="addBet('Rizespor - Kasımpaşa', 'X', 3.50)">3.50</span>
+                            <span class="odds" onclick="addBet('Rizespor - Kasımpaşa', '2', 3.60)">3.60</span>
+                            <span class="odds" onclick="addBet('Rizespor - Kasımpaşa', 'Alt', 1.97)">1.97</span>
+                            <span class="odds" onclick="addBet('Rizespor - Kasımpaşa', 'Üst', 1.83)">1.83</span>
+                            <span>1.41+</span>
+                        </div>
+                        
+                        <div class="match-row">
+                            <span>Cvr 20:00</span>
+                            <span>Samsunspor</span>
+                            <span class="team-vs">Trabzonspor</span>
+                            <span class="odds red" onclick="addBet('Samsunspor - Trabzonspor', '1', 4.55)">4.55</span>
+                            <span class="odds" onclick="addBet('Samsunspor - Trabzonspor', 'X', 3.30)">3.30</span>
+                            <span class="odds" onclick="addBet('Samsunspor - Trabzonspor', '2', 2.00)">2.00</span>
+                            <span class="odds" onclick="addBet('Samsunspor - Trabzonspor', 'Alt', 1.80)">1.80</span>
+                            <span class="odds" onclick="addBet('Samsunspor - Trabzonspor', 'Üst', 2.00)">2.00</span>
+                            <span>1.30+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="league-matches">
+                    <div class="league-title">Türkiye - 1. Lig</div>
+                    <div class="match-table">
+                        <div class="match-row">
+                            <span>Paz 19:00</span>
+                            <span>Manisa FK</span>
+                            <span class="team-vs">Boluspor</span>
+                            <span class="odds red" onclick="addBet('Manisa FK - Boluspor', '1', 2.80)">2.80</span>
+                            <span class="odds" onclick="addBet('Manisa FK - Boluspor', 'X', 3.40)">3.40</span>
+                            <span class="odds" onclick="addBet('Manisa FK - Boluspor', '2', 2.45)">2.45</span>
+                            <span class="odds" onclick="addBet('Manisa FK - Boluspor', 'Alt', 1.95)">1.95</span>
+                            <span class="odds" onclick="addBet('Manisa FK - Boluspor', 'Üst', 1.80)">1.80</span>
+                            <span>1.34+</span>
+                        </div>
+                        
+                        <div class="match-row">
+                            <span>Paz 20:00</span>
+                            <span>Sakaryaspor</span>
+                            <span class="team-vs">Erzurumspor</span>
+                            <span class="odds red" onclick="addBet('Sakaryaspor - Erzurumspor', '1', 5.00)">5.00</span>
+                            <span class="odds" onclick="addBet('Sakaryaspor - Erzurumspor', 'X', 3.40)">3.40</span>
+                            <span class="odds" onclick="addBet('Sakaryaspor - Erzurumspor', '2', 1.76)">1.76</span>
+                            <span class="odds" onclick="addBet('Sakaryaspor - Erzurumspor', 'Alt', 1.75)">1.75</span>
+                            <span class="odds" onclick="addBet('Sakaryaspor - Erzurumspor', 'Üst', 2.05)">2.05</span>
+                            <span>1.77+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+
+        <!-- Sağ Sidebar -->
+        <aside class="right-sidebar">
+            <div class="coupon-section" id="kolaySistemSidebar">
+                <div class="coupon-header">
+                    <h3>Kolay Sistem ⚙️</h3>
+                </div>
+                
+                <div class="coupon-form">
+                    <!-- Takım Adı - Seçim -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Takım Adı</label>
+                            <input type="text" placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label>Seçim</label>
+                            <select>
+                                <option>Seçim</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Maç Kodu - Seçim -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Maç Kodu</label>
+                            <input type="text" placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label>Seçim</label>
+                            <select>
+                                <option>Seçim</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Kupon No - Önceki Kupon Butonu -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kupon Noyu Yazınız..</label>
+                            <input type="text" placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-info btn-block">Önceki Kuponu Getir</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Telefon -->
+                    <div class="form-group">
+                        <label>Telefon Numarası</label>
+                        <input type="text" placeholder="505xxxXXXx" class="phone-input">
+                    </div>
+                    
+                    <!-- SMS Bilgisi -->
+                    <div class="sms-info">
+                        <span class="sms-count">Kalan Sms <span class="badge">0</span></span>
+                    </div>
+                    
+                    <!-- Kupon Sahibi - Miktar -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kupon Sahibi</label>
+                            <input type="text" placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label>Miktar</label>
+                            <input type="text" placeholder="" id="betAmount">
+                        </div>
+                    </div>
+                    
+                    <!-- Seçilen Bahisler -->
+                    <div class="selected-bets" id="selectedBets">
+                        <div class="bets-list" id="betsList">
+                            <div class="empty-bets">Henüz bahis seçilmedi</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Özet Bilgiler -->
+                    <div class="bet-summary-simple">
+                        <div class="summary-row-simple">
+                            <span>Toplam Oranlar</span>
+                            <span class="value" id="totalOdds">1.00</span>
+                        </div>
+                        <div class="summary-row-simple">
+                            <span>Toplam Bahis Miktarı</span>
+                            <span class="value" id="totalAmount">0.00</span>
+                        </div>
+                        <div class="summary-row-simple">
+                            <span>Potansiyel Kazanç</span>
+                            <span class="value" id="potentialWin">0.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Butonlar -->
+                    <div class="action-buttons">
+                        <button class="btn btn-danger btn-block" onclick="clearBets()">🗑️ KUPONU TEMİZLE</button>
+                        <button class="btn btn-success btn-block" id="confirmButton" onclick="confirmBets()">✅ ONAYLA ( 0 )</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobil hamburger menü
+        function toggleMobileMenu() {
+            var nav = document.querySelector('.mobile-nav');
+            nav.style.display = nav.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // selectSportTab fonksiyonu main-script.js'de tanımlı
+        // Inline override kaldırıldı - main-script.js'deki fonksiyon kullanılacak
+        
+        // updateLeagueOptions fonksiyonu da main-script.js'de tanımlı
+    </script>
+    <script src="main-script.js?v=20260214_3"></script>
+    <script>
+        // Sayfa yüklendiğinde WebSocket'i başlat
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📄 DOM yüklendi, WebSocket başlatılıyor...');
+            initializeWebSocket();
+        });
+    </script>
+</body>
+</html>

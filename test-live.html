@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Canlı Maçlar</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test-btn { padding: 10px 20px; margin: 10px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+        #debug { background: #f0f0f0; padding: 15px; margin-top: 20px; border: 1px solid #ddd; }
+        .live-match-item { border: 1px solid #ddd; padding: 10px; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>Canlı Maçlar Test Sayfası</h1>
+    
+    <button class="test-btn" onclick="testLoadMatches()">JSON'dan Maçları Yükle</button>
+    <button class="test-btn" onclick="testShowSection()">Section'ı Göster/Gizle</button>
+    
+    <div id="debug">
+        <h3>Debug Bilgisi:</h3>
+        <pre id="debugOutput">Henüz test yapılmadı...</pre>
+    </div>
+    
+    <hr>
+    
+    <div id="liveMatchesSection" style="display: none; border: 2px solid red; padding: 10px;">
+        <h2>CANLI MAÇLAR</h2>
+        <div id="liveMatchesList">
+            Yükleniyor...
+        </div>
+    </div>
+    
+    <script>
+        let liveMatchesData = [];
+        
+        function log(msg) {
+            const output = document.getElementById('debugOutput');
+            output.textContent += '\n' + msg;
+            console.log(msg);
+        }
+        
+        async function testLoadMatches() {
+            log('🔄 Test başladı...');
+            try {
+                log('📡 Fetching live_matches.json...');
+                const response = await fetch('live_matches.json');
+                log('📡 Response status: ' + response.status);
+                
+                const data = await response.json();
+                log('📊 Data alındı, maç sayısı: ' + (data.matches ? data.matches.length : 0));
+                
+                liveMatchesData = data.matches || [];
+                displayLiveMatches();
+                
+            } catch (error) {
+                log('❌ HATA: ' + error.message);
+            }
+        }
+        
+        function displayLiveMatches() {
+            log('🖼️ displayLiveMatches başladı');
+            const listContainer = document.getElementById('liveMatchesList');
+            
+            if (!listContainer) {
+                log('❌ liveMatchesList bulunamadı!');
+                return;
+            }
+            
+            log('✅ liveMatchesList bulundu');
+            
+            if (liveMatchesData.length === 0) {
+                listContainer.innerHTML = '<p>Maç yok!</p>';
+                log('⚠️ liveMatchesData boş');
+                return;
+            }
+            
+            listContainer.innerHTML = '';
+            
+            liveMatchesData.forEach((match, index) => {
+                log(`  ${index + 1}. ${match.home_team} - ${match.away_team}`);
+                
+                const div = document.createElement('div');
+                div.className = 'live-match-item';
+                div.innerHTML = `
+                    <strong>${match.home_team} - ${match.away_team}</strong><br>
+                    Skor: ${match.score} | Dakika: ${match.time}<br>
+                    Oranlar: 1: ${match.odds['1']} | X: ${match.odds['X']} | 2: ${match.odds['2']}
+                `;
+                listContainer.appendChild(div);
+            });
+            
+            log('✅ Render tamamlandı: ' + liveMatchesData.length + ' maç');
+        }
+        
+        function testShowSection() {
+            const section = document.getElementById('liveMatchesSection');
+            if (section.style.display === 'none') {
+                section.style.display = 'block';
+                log('✅ Section gösterildi');
+            } else {
+                section.style.display = 'none';
+                log('ℹ️ Section gizlendi');
+            }
+        }
+    </script>
+</body>
+</html>

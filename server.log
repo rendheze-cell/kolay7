@@ -1,0 +1,4 @@
+  File "/root/Trust40_backup_working_20260208_132628/ws_data_server.py", line 260
+    self.wfile.write(b"<!DOCTYPE html><html><body>404 - Dosya Bulunamadı</body></html>")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: bytes can only contain ASCII literal characters

@@ -1,0 +1,73 @@
+{
+  "captured_at": "2026-02-09T21:37:50.360597",
+  "source_url": "https://hititbet816.com/livebetting/dashboard?c=2379&ls=soccer&t=0",
+  "api_calls": [
+    {
+      "url": "https://hititbet816.com/livebetting/dashboard?c=2379&ls=soccer&t=0",
+      "status": 200,
+      "mime_type": "text/html",
+      "method": "GET"
+    },
+    {
+      "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-W7WV0Y005W&gtm=45je6250v9124167458za20g&_p=1770673054835&gcd=13l3l3l2l1l1&npa=1&dma_cps=syphamo&dma=1&cid=1033110526.1770673055&ul=en-us&sr=800x600&uaa=&uab=&uafvl=&uamb=0&uam=&uap=Linux&uapv=&uaw=0&are=1&frm=0&pscdl=noapi&_eu=AAAI&_s=1&tag_exp=103116026~103200004~104527906~104528500~104684208~104684211~115938465~115938468~116185181~116185182~116988315&sid=1770673055&sct=1&seg=0&dl=https%3A%2F%2Fhititbet816.com%2Flivebetting%2Fdashboard%3Fc%3D2379%26ls%3Dsoccer%26t%3D0&dt=Hititbet%3A%20Sports%20Betting%2C%20Casino%20and%20Poker%20Games&en=page_view&_fv=1&_ss=1&tfd=976",
+      "status": 204,
+      "mime_type": "text/plain",
+      "method": "GET"
+    },
+    {
+      "url": "https://hititbet816.com/api/v1/token",
+      "status": 404,
+      "mime_type": "text/plain",
+      "method": "GET"
+    },
+    {
+      "url": "https://hititbet816.com/version.json?t=1770673056039",
+      "status": 200,
+      "mime_type": "application/json",
+      "method": "GET"
+    },
+    {
+      "url": "https://hititbet816.com/api/v1/user/RegistrationFormStaticData",
+      "status": 404,
+      "mime_type": "text/plain",
+      "method": "GET"
+    },
+    {
+      "url": "https://hititbet816.com/api/v1/bonus/CreateTrackingData/",
+      "status": 404,
+      "mime_type": "text/plain",
+      "method": "GET"
+    },
+    {
+      "url": "https://hititbet816.com/api/v1/keepalive",
+      "status": 404,
+      "mime_type": "text/plain",
+      "method": "GET"
+    },
+    {
+      "url": "https://hititbet816.com/api/v1/Category/GetCategoriesWithEventCounter",
+      "status": 404,
+      "mime_type": "text/plain",
+      "method": "GET"
+    },
+    {
+      "url": "https://hititbet816.com/api/v1/LiveBetsV2/GetLiveBettingScheduleWithMarkets",
+      "status": 404,
+      "mime_type": "text/plain",
+      "method": "GET"
+    },
+    {
+      "url": "https://hititbet816.com/api/v1/Homepage/GetActivePaymentGateways",
+      "status": 404,
+      "mime_type": "text/plain",
+      "method": "GET"
+    },
+    {
+      "url": "https://hititbet816.com/api/v1/betstack/get",
+      "status": 404,
+      "mime_type": "text/plain",
+      "method": "GET"
+    }
+  ],
+  "count": 11
+}
